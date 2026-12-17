@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import Notice from "@/components/Notice";
 import QuestionForm from "@/components/QuestionForm";
-import { requireRole } from "@/lib/auth";
+import { getViewer } from "@/lib/auth";
 import { TOPICS, type Question } from "@/lib/constants";
 import { deleteQuestion } from "./actions";
+import RequestAccess from "./RequestAccess";
 
 export const metadata = { title: "Instructor" };
 
@@ -11,7 +13,12 @@ const badge: Record<string, string> = { draft: "bg-line", pending: "bg-yel text-
 
 export default async function Instructor({ searchParams }: PageProps<"/instructor">) {
   const sp = await searchParams;
-  const { supabase, profile } = await requireRole(["instructor", "admin"]);
+  const viewer = await getViewer();
+  if (!viewer.user) redirect("/login?next=/instructor");
+  if (viewer.profile?.role !== "instructor" && viewer.profile?.role !== "admin") {
+    return <RequestAccess viewer={viewer} error={typeof sp.error === "string" ? sp.error : undefined} message={typeof sp.message === "string" ? sp.message : undefined} />;
+  }
+  const { supabase, profile } = viewer;
   const edit = typeof sp.edit === "string" ? sp.edit : undefined;
   const suggest = typeof sp.suggest === "string" ? sp.suggest : undefined;
   const [{ data: mine }, { data: published }, { data: stats }] = await Promise.all([
@@ -34,7 +41,7 @@ export default async function Instructor({ searchParams }: PageProps<"/instructo
         <p className="text-mute mb-4">{profile!.role === "admin" ? "As admin you can publish directly." : "An admin reviews every question before students see it."}</p>
         <Notice error={typeof sp.error === "string" ? sp.error : undefined} message={typeof sp.message === "string" ? sp.message : undefined} />
         <QuestionForm key={edit ?? suggest ?? "new"} q={editing} replaces={suggest} isAdmin={profile!.role === "admin"} back="/instructor" />
-        {(edit || suggest) && <Link href="/instructor" className="inline-block mt-4 text-redd underline">Start a new question instead</Link>}
+        {(edit || suggest) && <Link href="/instructor" className="inline-block mt-4 text-blued underline">Start a new question instead</Link>}
       </section>
       <section className="grid gap-6">
         <div>
@@ -47,7 +54,7 @@ export default async function Instructor({ searchParams }: PageProps<"/instructo
                 {q.review_note && <p className="text-sm text-bad mt-1">Reviewer: {q.review_note}</p>}
                 {q.status !== "published" && (
                   <div className="flex gap-4 mt-2 text-sm">
-                    <Link className="text-redd underline" href={`/instructor?edit=${q.id}`}>Edit</Link>
+                    <Link className="text-blued underline" href={`/instructor?edit=${q.id}`}>Edit</Link>
                     {q.status !== "pending" && <form action={deleteQuestion}><input type="hidden" name="id" value={q.id} /><button className="text-mute underline cursor-pointer">Delete</button></form>}
                   </div>
                 )}
@@ -61,7 +68,7 @@ export default async function Instructor({ searchParams }: PageProps<"/instructo
             <ul className="grid gap-2">{hard.map(([id, [ok, n]]) => qById[id] && (
               <li key={id} className="border border-line rounded-xl p-3 text-[15px]">
                 <p>{qById[id].question}</p>
-                <p className="text-sm mt-1 flex justify-between gap-2"><span className="text-bad font-semibold">{Math.round((ok / n) * 100)}% correct of {n}</span><Link className="text-redd underline" href={`/instructor?suggest=${id}`}>Suggest edit</Link></p>
+                <p className="text-sm mt-1 flex justify-between gap-2"><span className="text-bad font-semibold">{Math.round((ok / n) * 100)}% correct of {n}</span><Link className="text-blued underline" href={`/instructor?suggest=${id}`}>Suggest edit</Link></p>
               </li>))}</ul>
           )}
         </div>

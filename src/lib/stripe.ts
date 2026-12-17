@@ -7,6 +7,4 @@ export function stripe() {
   return client;
 }
 
-export function siteUrl() {
-  return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
-}
+export { siteUrl } from "./site";

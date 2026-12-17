@@ -1,6 +1,8 @@
 "use client";
 import { useMemo, useState, useTransition } from "react";
 import { EXAMS, EXAM_KEYS, TOPICS, TOPIC_KEYS, type ExamKey, type Question, type TopicKey } from "@/lib/constants";
+import VideoPlayer from "@/components/VideoPlayer";
+import type { Playable } from "@/lib/video";
 import { saveAttempt } from "./actions";
 
 export type Attempt = { id: string; exam: ExamKey; topic: string; mode: string; score: number; total: number; results: [string, number][]; created_at: string };
@@ -21,7 +23,7 @@ function Bar({ label, pct, txt, tone }: { label: string; pct: number; txt: strin
   );
 }
 
-export default function Study({ questions, attempts: initial }: { questions: Question[]; attempts: Attempt[] }) {
+export default function Study({ questions, attempts: initial, videos = {} }: { questions: Question[]; attempts: Attempt[]; videos?: Record<string, Playable> }) {
   const QM = useMemo(() => Object.fromEntries(questions.map((q) => [q.id, q])), [questions]);
   const [exam, setExam] = useState<ExamKey>("DOH");
   const [topic, setTopic] = useState<"all" | TopicKey>("all");
@@ -78,7 +80,7 @@ export default function Study({ questions, attempts: initial }: { questions: Que
         <div className="flex flex-wrap gap-2 mb-4" role="group" aria-label="Choose exam">
           {EXAM_KEYS.map((k) => (
             <button key={k} onClick={() => restart({ exam: k, topic: "all" })} aria-pressed={exam === k}
-              className={`rounded-xl border-2 px-4 py-2 min-h-13 text-left leading-tight cursor-pointer ${exam === k ? "bg-red border-red text-white" : "border-line"}`}>
+              className={`rounded-xl border-2 px-4 py-2 min-h-13 text-left leading-tight cursor-pointer ${exam === k ? "bg-blue border-blue text-white" : "border-line"}`}>
               <b className="block text-lg font-extrabold">{k}</b><span className="text-[13px] opacity-90">{EXAMS[k].sub}</span>
             </button>
           ))}
@@ -112,15 +114,15 @@ export default function Study({ questions, attempts: initial }: { questions: Que
           ) : (
             <>
               <div className="flex justify-between flex-wrap gap-2 text-sm text-mute"><span>Question {z.i + 1} of {z.items.length}</span><span>{TOPICS[q.topic]}</span></div>
-              <div className="h-2 bg-line rounded my-3 overflow-hidden"><i className="block h-full bg-red" style={{ width: `${(z.i / z.items.length) * 100}%` }} /></div>
+              <div className="h-2 bg-line rounded my-3 overflow-hidden"><i className="block h-full bg-blue" style={{ width: `${(z.i / z.items.length) * 100}%` }} /></div>
               <p className="text-xl sm:text-[22px] font-semibold leading-snug mb-4">{q.question}</p>
               <div className="grid gap-2.5">
                 {it.ord.map((o, k) => {
                   let c = "border-line bg-bg";
                   if (shown) { if (o === q.answer) c = "border-ok bg-okbg"; else if (o === pick) c = "border-bad bg-badbg"; }
-                  else if (o === pick) c = "border-red bg-bg";
+                  else if (o === pick) c = "border-blue bg-bg";
                   return (
-                    <button key={o} disabled={shown} onClick={() => setQuiz({ ...z, picks: Object.assign([...z.picks], { [z.i]: o }) })}
+                    <button key={o} disabled={shown} aria-pressed={o === pick} onClick={() => setQuiz({ ...z, picks: Object.assign([...z.picks], { [z.i]: o }) })}
                       className={`flex gap-3 items-start text-left border-2 rounded-xl px-4 py-3 min-h-13 cursor-pointer disabled:cursor-default ${c}`}>
                       <span className="flex-none size-7 rounded-full grid place-items-center font-extrabold text-sm bg-line">{L[k]}</span>
                       <span>{q.options[o]}</span>
@@ -131,6 +133,7 @@ export default function Study({ questions, attempts: initial }: { questions: Que
               {shown && (
                 <div className={`mt-4 rounded-xl bg-bg px-4 py-3 border-l-4 ${pick === q.answer ? "border-ok" : "border-bad"}`}>
                   <b className="block">{pick === q.answer ? "Correct" : `Not quite. The answer is ${L[it.ord.indexOf(q.answer)]}`}</b>{q.explanation}
+                  {videos[q.id] && <details className="mt-3"><summary className="cursor-pointer font-semibold">Watch the video explanation</summary><div className="mt-2"><VideoPlayer v={videos[q.id]} /></div></details>}
                 </div>
               )}
               <div className="flex justify-between gap-3 mt-5">
@@ -151,7 +154,7 @@ export default function Study({ questions, attempts: initial }: { questions: Que
         <p className="text-sm text-mute mb-4">Saved to your account on every device.</p>
         {ready === null ? <p className="mb-6">No {exam} quizzes yet. Finish one and your scores by topic show up here.</p> : (
           <>
-            <p className="flex items-baseline gap-3 mb-3"><span className="text-6xl font-extrabold text-redd">{ready}%</span><span>correct in your last {last.length} answers</span></p>
+            <p className="flex items-baseline gap-3 mb-3"><span className="text-6xl font-extrabold text-blued">{ready}%</span><span>correct in your last {last.length} answers</span></p>
             {weak && <p className="mb-4">Weakest topic: <b>{TOPICS[weak[0] as TopicKey]}</b>. <button className="btn-ghost ml-1" onClick={() => restart({ topic: weak[0] as TopicKey, mode: "practice" })}>Practise it</button></p>}
             <div className="grid gap-2.5 mb-6">{TOPIC_KEYS.map((t) => by[t] ? <Bar key={t} label={TOPICS[t]} pct={(by[t][0] / by[t][1]) * 100} txt={Math.round((by[t][0] / by[t][1]) * 100) + "%"} /> : <Bar key={t} label={TOPICS[t]} pct={0} txt="–" />)}</div>
             <h3 className="font-extrabold mb-2">Recent quizzes</h3>
@@ -164,7 +167,7 @@ export default function Study({ questions, attempts: initial }: { questions: Que
         <div className="rounded-xl border border-dashed border-line bg-card p-4">
           <h3 className="font-extrabold mb-1">About the {exam} exam</h3>
           <p className="text-[15px] mb-3">{EXAMS[exam].about}</p>
-          <div className="grid gap-2">{Object.entries(EXAMS[exam].bp).map(([t, p]) => <Bar key={t} label={TOPICS[t as TopicKey]} pct={p * 3} txt={p + "%"} tone="bg-red" />)}</div>
+          <div className="grid gap-2">{Object.entries(EXAMS[exam].bp).map(([t, p]) => <Bar key={t} label={TOPICS[t as TopicKey]} pct={p * 3} txt={p + "%"} tone="bg-blue" />)}</div>
           <p className="text-[13px] text-mute mt-2"><span className="bg-yel text-[#16171a] rounded px-1.5 font-semibold mr-1">Estimate</span>No official topic blueprint is published. These weights set the mock exam mix.</p>
         </div>
       </aside>

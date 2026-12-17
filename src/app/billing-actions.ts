@@ -13,12 +13,15 @@ export async function startCheckout(formData: FormData) {
   if (!plan || !price) redirect("/pricing?error=" + encodeURIComponent("That plan isn't available yet."));
 
   const admin = createAdminClient();
-  const { data: sub } = await admin.from("subscriptions").select("stripe_customer_id").eq("user_id", user.id).maybeSingle();
+  const { data: sub } = await admin.from("subscriptions").select("stripe_customer_id, source").eq("user_id", user.id).maybeSingle();
   let customer = sub?.stripe_customer_id as string | undefined;
   if (!customer) {
     const c = await stripe().customers.create({ email: user.email, name: profile?.full_name || undefined, metadata: { user_id: user.id } });
     customer = c.id;
-    await admin.from("subscriptions").upsert({ user_id: user.id, stripe_customer_id: customer, source: "stripe", status: "inactive" });
+    // During a free trial only store the customer id, so the trial keeps running if checkout is abandoned.
+    // The webhook replaces the trial with the paid subscription once payment succeeds.
+    if (sub?.source === "trial") await admin.from("subscriptions").update({ stripe_customer_id: customer }).eq("user_id", user.id);
+    else await admin.from("subscriptions").upsert({ user_id: user.id, stripe_customer_id: customer, source: "stripe", status: "inactive" });
   }
 
   const session = await stripe().checkout.sessions.create({

@@ -18,8 +18,8 @@ export default async function Login({ searchParams }: PageProps<"/login">) {
         <button className="btn">Log in</button>
       </form>
       <p className="mt-5 text-[15px] flex flex-wrap justify-between gap-2">
-        <Link className="text-redd underline" href="/forgot">Forgot password?</Link>
-        <span>New here? <Link className="text-redd underline" href="/signup">Create an account</Link></span>
+        <Link className="text-blued underline" href="/forgot">Forgot password?</Link>
+        <span>New here? <Link className="text-blued underline" href="/signup">Create an account</Link></span>
       </p>
     </AuthCard>
   );

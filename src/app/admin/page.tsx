@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AdminExtraTabs } from "@/components/AdminSubnav";
 import { requireRole } from "@/lib/auth";
 import { TOPICS, type Question } from "@/lib/constants";
 import { grantAccess, revokeAccess, reviewQuestion, setRole, unpublish } from "./actions";
@@ -36,10 +37,10 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
     : [];
 
   const stat = (n: number | null | undefined, l: string) => (
-    <div className="panel !p-4"><b className="block text-3xl font-extrabold text-redd">{n ?? 0}</b><span className="text-sm text-mute">{l}</span></div>
+    <div className="panel !p-4"><b className="block text-3xl font-extrabold text-blued">{n ?? 0}</b><span className="text-sm text-mute">{l}</span></div>
   );
   const tabLink = (k: string, l: string) => (
-    <Link href={`/admin?tab=${k}`} className={`px-4 py-2 rounded-lg font-semibold ${tab === k ? "bg-red text-white" : "border border-line"}`}>{l}</Link>
+    <Link href={`/admin?tab=${k}`} className={`px-4 py-2 rounded-lg font-semibold ${tab === k ? "bg-blue text-white" : "border border-line"}`}>{l}</Link>
   );
 
   return (
@@ -47,11 +48,11 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
       <h1 className="text-4xl font-extrabold mb-5">Admin</h1>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
         {stat(users?.length, "accounts")}
-        {stat(((users ?? []) as Row[]).filter((u) => active(subBy[u.id])).length, "active subscribers")}
+        {stat(((users ?? []) as Row[]).filter((u) => active(subBy[u.id]) && subBy[u.id]?.source !== "trial").length, `active subscribers · ${((users ?? []) as Row[]).filter((u) => active(subBy[u.id]) && subBy[u.id]?.source === "trial").length} on free trial`)}
         {stat(pending?.length, "waiting for review")}
         {stat(bankCount, `published questions · ${attemptCount ?? 0} quizzes taken`)}
       </div>
-      <nav className="flex flex-wrap gap-2 mb-5">{tabLink("users", "Users & access")}{tabLink("review", `Review queue (${pending?.length ?? 0})`)}{tabLink("bank", "Question bank")}</nav>
+      <nav className="flex flex-wrap gap-2 mb-5">{tabLink("users", "Users & access")}{tabLink("review", `Review queue (${pending?.length ?? 0})`)}{tabLink("bank", "Question bank")}<AdminExtraTabs /></nav>
 
       {tab !== "review" && (
         <form className="flex gap-2 mb-4 max-w-md"><input type="hidden" name="tab" value={tab} /><input className="input" name="q" defaultValue={search} placeholder={tab === "users" ? "Search name or email" : "Search questions"} /><button className="btn-ghost">Search</button></form>
@@ -59,15 +60,16 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
 
       {tab === "users" && (
         <div className="grid gap-3">
+          {!list.length && <p className="text-mute">{search ? `No accounts match "${search}".` : "No accounts yet."}</p>}
           {list.map((u) => {
             const s = subBy[u.id];
             return (
               <div key={u.id} className="border border-line rounded-xl p-4 grid gap-3 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1.4fr)] items-center">
                 <div><b>{u.full_name || "No name"}</b><div className="text-sm text-mute break-all">{u.email}</div></div>
                 <div className="text-sm">
-                  {active(s) ? <span className="text-ok font-semibold">Active</span> : <span className="text-mute">No access</span>}
+                  {active(s) ? <span className="text-ok font-semibold">{s?.source === "trial" ? "Free trial" : "Active"}</span> : <span className="text-mute">{s?.source === "trial" ? "Trial ended" : "No access"}</span>}
                   {s?.plan ? ` · ${s.plan}` : ""}
-                  {s?.current_period_end && active(s) ? <div className="text-mute">until {new Date(s.current_period_end).toLocaleDateString("en-GB")}</div> : null}
+                  {s?.current_period_end && active(s) ? <div className="text-mute">until {new Date(s.current_period_end).toLocaleDateString("en-GB", { timeZone: "Asia/Dubai" })}</div> : null}
                 </div>
                 <div className="flex flex-wrap gap-2 items-center">
                   <form action={setRole} className="flex gap-2">
@@ -84,14 +86,14 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
                       <button className="btn !px-3">Grant</button>
                     </form>
                   )}
-                  {s?.source === "manual" && active(s) && (
+                  {(s?.source === "manual" || s?.source === "trial") && active(s) && (
                     <form action={revokeAccess}><input type="hidden" name="id" value={u.id} /><button className="text-bad underline text-sm cursor-pointer">Revoke</button></form>
                   )}
                 </div>
               </div>
             );
           })}
-          <p className="text-sm text-mute">Grant gives free or offline-paid access (for example bank transfer). Card subscriptions are managed automatically by Stripe.</p>
+          <p className="text-sm text-mute">Grant gives free or offline-paid access (for example bank transfer). Card subscriptions are managed automatically by Stripe. New students get a free trial automatically when they confirm their email; granting access replaces it.</p>
         </div>
       )}
 
@@ -123,18 +125,18 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
 
       {tab === "bank" && (
         <div className="grid gap-2">
-          <p className="text-sm text-mute mb-2">Showing {bank.length} questions (published and unpublished). <Link className="text-redd underline" href="/instructor">Write a new one</Link></p>
+          <p className="text-sm text-mute mb-2">Showing {bank.length} questions (published and unpublished). <Link className="text-blued underline" href="/instructor">Write a new one</Link></p>
           {bank.map((q) => (
             <div key={q.id} className="border border-line rounded-xl p-3 flex flex-wrap justify-between gap-3 items-center">
               <div className="flex-1"><span className="text-sm text-mute">{TOPICS[q.topic as keyof typeof TOPICS]} · {q.exams.join(", ")}{q.status === "draft" ? " · unpublished" : ""}</span><p className={q.status === "draft" ? "text-mute" : ""}>{q.question}</p></div>
               <div className="flex gap-3 text-sm">
                 {q.status === "published" ? (
                   <>
-                    <Link className="text-redd underline" href={`/instructor?suggest=${q.id}`}>Edit</Link>
+                    <Link className="text-blued underline" href={`/instructor?suggest=${q.id}`}>Edit</Link>
                     <form action={unpublish}><input type="hidden" name="id" value={q.id} /><button className="text-mute underline cursor-pointer">Unpublish</button></form>
                   </>
                 ) : (
-                  <form action={reviewQuestion}><input type="hidden" name="id" value={q.id} /><button className="text-redd underline cursor-pointer" name="decision" value="approve">Publish</button></form>
+                  <form action={reviewQuestion}><input type="hidden" name="id" value={q.id} /><button className="text-blued underline cursor-pointer" name="decision" value="approve">Publish</button></form>
                 )}
               </div>
             </div>

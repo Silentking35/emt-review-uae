@@ -1,20 +1,27 @@
 import Link from "next/link";
 import Notice from "@/components/Notice";
 import { getViewer } from "@/lib/auth";
-import { PLANS } from "@/lib/constants";
+import { PLANS, TRIAL_DAYS } from "@/lib/constants";
+import { formatUaeTime } from "@/lib/trial";
 import { startCheckout } from "../billing-actions";
 
-export const metadata = { title: "Pricing" };
+export const metadata = { title: "Pricing", description: "Plans for DOH, DCAS and MOH EMT exam practice. Every new account gets a 3-day free trial, no card needed.", alternates: { canonical: "/pricing" } };
 
 export default async function Pricing({ searchParams }: PageProps<"/pricing">) {
   const sp = await searchParams;
-  const { user, hasAccess } = await getViewer();
+  const { user, access, hasAccess, onTrial } = await getViewer();
+  const locked = hasAccess && !onTrial; // students on the free trial can subscribe at any time
+  // Until Stripe is connected (no Price ids set), say so instead of letting people hit an error at checkout.
+  const paymentsOpen = PLANS.every((p) => !!process.env[p.env]) && !!process.env.STRIPE_SECRET_KEY;
   return (
     <div className="wrap py-10 sm:py-14">
       <h1 className="text-4xl sm:text-5xl font-extrabold leading-none mb-3">Choose your plan</h1>
       <p className="text-mute max-w-2xl mb-8">Every plan unlocks all three exam tracks, every question, mock exams and progress tracking. Cancel any time from your account.</p>
       <Notice error={typeof sp.error === "string" ? sp.error : undefined} />
-      {hasAccess && <Notice message="You already have access." />}
+      {!user && <Notice message={`New here? Every new account gets ${TRIAL_DAYS} days of full access free. No card needed, and nothing is charged when the trial ends.`} />}
+      {onTrial && access?.current_period_end && <Notice message={`You're on the free trial until ${formatUaeTime(access.current_period_end)}. Subscribing now ends the trial and starts your paid plan straight away.`} />}
+      {locked && <Notice message="You already have access." />}
+      {user && !locked && !paymentsOpen && <Notice message="Online payment opens soon. Until then your free trial gives you full access, or contact us to arrange access." />}
       <div className="grid gap-4 sm:grid-cols-3">
         {PLANS.map((p, i) => (
           <div key={p.key} className={`panel flex flex-col gap-3 ${i === 1 ? "border-red border-2" : ""}`}>
@@ -24,16 +31,16 @@ export default async function Pricing({ searchParams }: PageProps<"/pricing">) {
               {user ? (
                 <form action={startCheckout}>
                   <input type="hidden" name="plan" value={p.key} />
-                  <button className="btn w-full" disabled={hasAccess}>Subscribe</button>
+                  <button className="btn w-full" disabled={locked || !paymentsOpen}>{paymentsOpen ? "Subscribe" : "Opens soon"}</button>
                 </form>
               ) : (
-                <Link href="/signup" className="btn w-full">Sign up to subscribe</Link>
+                <Link href="/signup" className="btn w-full">Start free trial</Link>
               )}
             </div>
           </div>
         ))}
       </div>
-      <p className="text-sm text-mute mt-6">Payments are processed securely by Stripe. See our <Link className="underline" href="/refunds">refund policy</Link>.</p>
+      <p className="text-sm text-mute mt-6">Prices are in UAE dirhams (AED). Payments are processed securely by Stripe. See our <Link className="underline" href="/terms">terms</Link> and <Link className="underline" href="/refunds">refund policy</Link>. The free trial is once per person.</p>
     </div>
   );
 }

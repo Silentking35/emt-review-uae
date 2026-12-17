@@ -15,7 +15,7 @@ export const getViewer = cache(async () => {
   // so there is no round trip to Supabase Auth on every page, unlike getUser().
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;
-  if (!claims?.sub) return { supabase, user: null, profile: null, access: null, hasAccess: false };
+  if (!claims?.sub) return { supabase, user: null, profile: null, access: null, hasAccess: false, onTrial: false };
   const user: Viewer = { id: claims.sub, email: typeof claims.email === "string" ? claims.email : undefined };
   const [{ data: profile }, { data: access }] = await Promise.all([
     supabase.from("profiles").select("id, full_name, email, role").eq("id", user.id).single<Profile>(),
@@ -23,7 +23,9 @@ export const getViewer = cache(async () => {
   ]);
   const active = !!access && ["active", "trialing"].includes(access.status) && (!access.current_period_end || new Date(access.current_period_end) > new Date());
   const staff = profile?.role === "admin" || profile?.role === "instructor";
-  return { supabase, user, profile, access, hasAccess: active || staff };
+  // An app-granted free trial (no card). Stripe's own trials have source "stripe".
+  const onTrial = active && access?.source === "trial";
+  return { supabase, user, profile, access, hasAccess: active || staff, onTrial };
 });
 
 export async function requireRole(roles: Role[]) {

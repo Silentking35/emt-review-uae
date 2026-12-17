@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import Notice from "@/components/Notice";
 import QuestionForm from "@/components/QuestionForm";
-import { requireRole } from "@/lib/auth";
+import { getViewer } from "@/lib/auth";
 import { TOPICS, type Question } from "@/lib/constants";
 import { deleteQuestion } from "./actions";
+import RequestAccess from "./RequestAccess";
 
 export const metadata = { title: "Instructor" };
 
@@ -11,7 +13,12 @@ const badge: Record<string, string> = { draft: "bg-line", pending: "bg-yel text-
 
 export default async function Instructor({ searchParams }: PageProps<"/instructor">) {
   const sp = await searchParams;
-  const { supabase, profile } = await requireRole(["instructor", "admin"]);
+  const viewer = await getViewer();
+  if (!viewer.user) redirect("/login?next=/instructor");
+  if (viewer.profile?.role !== "instructor" && viewer.profile?.role !== "admin") {
+    return <RequestAccess viewer={viewer} error={typeof sp.error === "string" ? sp.error : undefined} message={typeof sp.message === "string" ? sp.message : undefined} />;
+  }
+  const { supabase, profile } = viewer;
   const edit = typeof sp.edit === "string" ? sp.edit : undefined;
   const suggest = typeof sp.suggest === "string" ? sp.suggest : undefined;
   const [{ data: mine }, { data: published }, { data: stats }] = await Promise.all([

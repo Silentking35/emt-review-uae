@@ -1,6 +1,8 @@
 "use client";
 import { useMemo, useState, useTransition } from "react";
 import { EXAMS, EXAM_KEYS, TOPICS, TOPIC_KEYS, type ExamKey, type Question, type TopicKey } from "@/lib/constants";
+import VideoPlayer from "@/components/VideoPlayer";
+import type { Playable } from "@/lib/video";
 import { saveAttempt } from "./actions";
 
 export type Attempt = { id: string; exam: ExamKey; topic: string; mode: string; score: number; total: number; results: [string, number][]; created_at: string };
@@ -21,7 +23,7 @@ function Bar({ label, pct, txt, tone }: { label: string; pct: number; txt: strin
   );
 }
 
-export default function Study({ questions, attempts: initial }: { questions: Question[]; attempts: Attempt[] }) {
+export default function Study({ questions, attempts: initial, videos = {} }: { questions: Question[]; attempts: Attempt[]; videos?: Record<string, Playable> }) {
   const QM = useMemo(() => Object.fromEntries(questions.map((q) => [q.id, q])), [questions]);
   const [exam, setExam] = useState<ExamKey>("DOH");
   const [topic, setTopic] = useState<"all" | TopicKey>("all");
@@ -131,6 +133,7 @@ export default function Study({ questions, attempts: initial }: { questions: Que
               {shown && (
                 <div className={`mt-4 rounded-xl bg-bg px-4 py-3 border-l-4 ${pick === q.answer ? "border-ok" : "border-bad"}`}>
                   <b className="block">{pick === q.answer ? "Correct" : `Not quite. The answer is ${L[it.ord.indexOf(q.answer)]}`}</b>{q.explanation}
+                  {videos[q.id] && <details className="mt-3"><summary className="cursor-pointer font-semibold">Watch the video explanation</summary><div className="mt-2"><VideoPlayer v={videos[q.id]} /></div></details>}
                 </div>
               )}
               <div className="flex justify-between gap-3 mt-5">

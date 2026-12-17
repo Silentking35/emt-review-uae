@@ -60,6 +60,7 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
 
       {tab === "users" && (
         <div className="grid gap-3">
+          {!list.length && <p className="text-mute">{search ? `No accounts match "${search}".` : "No accounts yet."}</p>}
           {list.map((u) => {
             const s = subBy[u.id];
             return (

@@ -3,7 +3,7 @@ import Link from "next/link";
 import Legal, { COMPANY, CONTACT } from "@/components/Legal";
 import { TRIAL_DAYS } from "@/lib/constants";
 
-export const metadata = { title: "Terms of service" };
+export const metadata = { title: "Terms of service", alternates: { canonical: "/terms" } };
 
 export default function Terms() {
   return (

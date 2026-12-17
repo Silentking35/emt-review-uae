@@ -4,7 +4,7 @@ import Notice from "@/components/Notice";
 import { TRIAL_DAYS } from "@/lib/constants";
 import { signUp } from "../actions";
 
-export const metadata = { title: "Sign up" };
+export const metadata = { title: "Sign up", description: "Create your account and start a 3-day free trial of UAE EMT exam practice.", alternates: { canonical: "/signup" } };
 
 export default async function Signup({ searchParams }: PageProps<"/signup">) {
   const sp = await searchParams;

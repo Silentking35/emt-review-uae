@@ -3,13 +3,21 @@ import { Archivo } from "next/font/google";
 import Link from "next/link";
 import { Suspense } from "react";
 import Nav, { NavShell } from "@/components/Nav";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"] });
 
+const description = "Practice questions, explanations and mock exams for the DOH, DCAS and MOH EMT exams in the UAE. Start with a 3-day free trial.";
+
 export const metadata: Metadata = {
-  title: { default: "EMT Review UAE", template: "%s · EMT Review UAE" },
-  description: "Practice questions and mock exams for the DOH, DCAS and MOH EMT exams in the UAE.",
+  metadataBase: new URL(siteUrl()),
+  title: { default: "EMT Review UAE · DOH, DCAS and MOH exam practice", template: "%s · EMT Review UAE" },
+  description,
+  applicationName: "EMT Review UAE",
+  keywords: ["EMT exam UAE", "DOH EMT exam", "DCAS exam", "MOH EMT exam", "paramedic exam Abu Dhabi", "EMT practice questions Dubai"],
+  openGraph: { type: "website", siteName: "EMT Review UAE", title: "EMT Review UAE", description, locale: "en_AE" },
+  twitter: { card: "summary_large_image", title: "EMT Review UAE", description },
   appleWebApp: { capable: true, title: "EMT Review", statusBarStyle: "default" },
 };
 

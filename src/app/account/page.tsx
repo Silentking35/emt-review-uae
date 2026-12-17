@@ -1,16 +1,19 @@
 import Link from "next/link";
+import Notice from "@/components/Notice";
 import { getViewer } from "@/lib/auth";
 import { formatUaeTime } from "@/lib/trial";
 import { openBillingPortal } from "../billing-actions";
-import { updateName } from "./actions";
+import { deleteAccount, updateName } from "./actions";
 
 export const metadata = { title: "Account" };
 
-export default async function Account() {
+export default async function Account({ searchParams }: PageProps<"/account">) {
+  const sp = await searchParams;
   const { profile, access, hasAccess, onTrial } = await getViewer();
   const end = access?.current_period_end ? new Date(access.current_period_end).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : null;
   return (
     <div className="wrap py-10 grid gap-6 lg:grid-cols-2">
+      {typeof sp.error === "string" && <div className="lg:col-span-2"><Notice error={sp.error} /></div>}
       <section className="panel">
         <h1 className="text-3xl font-extrabold mb-4">Your account</h1>
         <p className="text-mute mb-4">{profile?.email} · {profile?.role}</p>
@@ -39,6 +42,19 @@ export default async function Account() {
         {access?.source === "stripe" && (
           <form action={openBillingPortal}><button className="btn">Manage billing</button></form>
         )}
+      </section>
+      <section className="panel lg:col-span-2">
+        <h2 className="text-2xl font-extrabold mb-2">Your data</h2>
+        <p className="text-mute mb-4">Under the UAE data protection law you can get a copy of your data or delete your account. See our <Link className="text-blued underline" href="/privacy">privacy policy</Link>.</p>
+        <a className="btn-ghost mb-6" href="/account/export" download>Download my data</a>
+        <details className="border border-line rounded-xl p-4">
+          <summary className="font-semibold cursor-pointer">Delete my account</summary>
+          <form action={deleteAccount} className="grid gap-3 mt-3 max-w-md">
+            <p className="text-[15px]">This permanently deletes your account, progress and quiz history. It can&apos;t be undone.{access?.source === "stripe" && hasAccess ? " Cancel your paid plan under Manage billing first." : ""}</p>
+            <label className="field">Type DELETE to confirm<input className="input" name="confirm" autoComplete="off" required /></label>
+            <button className="btn justify-self-start">Delete my account</button>
+          </form>
+        </details>
       </section>
     </div>
   );

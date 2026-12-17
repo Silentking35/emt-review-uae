@@ -2,7 +2,7 @@
 import Legal, { CONTACT } from "@/components/Legal";
 import { TRIAL_DAYS } from "@/lib/constants";
 
-export const metadata = { title: "Refund policy" };
+export const metadata = { title: "Refund policy", alternates: { canonical: "/refunds" } };
 
 export default function Refunds() {
   return (

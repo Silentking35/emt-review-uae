@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { EXAMS, EXAM_KEYS, TOPICS, TOPIC_KEYS, TRIAL_DAYS } from "@/lib/constants";
 
+export const metadata = { alternates: { canonical: "/" } };
+
 export default function Home() {
   return (
     <>

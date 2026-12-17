@@ -122,7 +122,7 @@ export default function Study({ questions, attempts: initial, videos = {} }: { q
                   if (shown) { if (o === q.answer) c = "border-ok bg-okbg"; else if (o === pick) c = "border-bad bg-badbg"; }
                   else if (o === pick) c = "border-blue bg-bg";
                   return (
-                    <button key={o} disabled={shown} onClick={() => setQuiz({ ...z, picks: Object.assign([...z.picks], { [z.i]: o }) })}
+                    <button key={o} disabled={shown} aria-pressed={o === pick} onClick={() => setQuiz({ ...z, picks: Object.assign([...z.picks], { [z.i]: o }) })}
                       className={`flex gap-3 items-start text-left border-2 rounded-xl px-4 py-3 min-h-13 cursor-pointer disabled:cursor-default ${c}`}>
                       <span className="flex-none size-7 rounded-full grid place-items-center font-extrabold text-sm bg-line">{L[k]}</span>
                       <span>{q.options[o]}</span>

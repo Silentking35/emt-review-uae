@@ -43,10 +43,17 @@ export default async function Account({ searchParams }: PageProps<"/account">) {
           <form action={openBillingPortal}><button className="btn">Manage billing</button></form>
         )}
       </section>
-      <section className="panel lg:col-span-2">
+      <section id="your-data" className="panel lg:col-span-2">
         <h2 className="text-2xl font-extrabold mb-2">Your data</h2>
         <p className="text-mute mb-4">Under the UAE data protection law you can get a copy of your data or delete your account. See our <Link className="text-blued underline" href="/privacy">privacy policy</Link>.</p>
-        <a className="btn-ghost mb-6" href="/account/export" download>Download my data</a>
+        <form action="/account/export/pdf" method="post" className="grid gap-3 max-w-md mb-3">
+          <h3 className="font-extrabold">Download my data as a secured PDF</h3>
+          <p className="text-[15px] text-mute">Choose a password for the file. You&apos;ll need it to open the PDF. We don&apos;t keep it, so write it down: if you forget it, just download a new copy.</p>
+          <label className="field">PDF password (8+ characters)<input className="input" type="password" name="pdf_password" minLength={8} maxLength={64} autoComplete="new-password" required /></label>
+          <label className="field">Type the password again<input className="input" type="password" name="pdf_password_confirm" minLength={8} maxLength={64} autoComplete="new-password" required /></label>
+          <button className="btn justify-self-start">Download secured PDF</button>
+        </form>
+        <p className="text-sm text-mute mb-6">Need it for another app? <a className="text-blued underline" href="/account/export" download>Download a machine-readable copy (JSON)</a>. It isn&apos;t password protected, so store it safely.</p>
         <details className="border border-line rounded-xl p-4">
           <summary className="font-semibold cursor-pointer">Delete my account</summary>
           <form action={deleteAccount} className="grid gap-3 mt-3 max-w-md">

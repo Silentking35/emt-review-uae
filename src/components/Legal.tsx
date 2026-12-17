@@ -2,7 +2,16 @@ export const COMPANY = process.env.NEXT_PUBLIC_COMPANY_NAME || "EMT Review UAE";
 export const CONTACT = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "support@example.com";
 export const UPDATED = "17 December 2026";
 
-// UAE consumer protection rules expect key terms in Arabic. `arabic` renders an Arabic summary, right to left.
+// Operator details for the legal pages. The business is based in the Philippines; students are UAE EMT candidates.
+// Until the owner sets these in Vercel, the pages show bracketed placeholders so nothing false is published.
+export const LEGAL_NAME = process.env.NEXT_PUBLIC_LEGAL_NAME || "[registered business name]";
+export const ADDRESS = process.env.NEXT_PUBLIC_BUSINESS_ADDRESS || "[registered business address, Philippines]";
+export const REGISTRATION = process.env.NEXT_PUBLIC_BUSINESS_REGISTRATION || "[DTI or SEC registration number]";
+export const TIN = process.env.NEXT_PUBLIC_BUSINESS_TIN || "[BIR TIN]";
+export const DPO = process.env.NEXT_PUBLIC_DPO_EMAIL || CONTACT;
+export const VENUE = process.env.NEXT_PUBLIC_LEGAL_VENUE || "[city of the registered address]";
+
+// Most of our students are in the UAE, where consumer rules expect key terms in Arabic. `arabic` renders an Arabic summary, right to left.
 export default function Legal({ title, sections, arabic }: { title: string; sections: [string, React.ReactNode][]; arabic?: { title: string; points: string[] } }) {
   return (
     <article className="wrap py-10 max-w-3xl">

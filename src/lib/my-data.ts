@@ -21,7 +21,7 @@ export async function getMyData(supabase: SupabaseClient, user: { id: string; em
     instructor_request: instructorRequest.data as { status: string; credentials: string; created_at: string; reviewed_at: string | null } | null,
     questions_written: (questions.data ?? []) as { question: string; status: string; topic: string; created_at: string }[],
     videos_added: (videos.data ?? []) as { title: string; status: string; topic: string; created_at: string }[],
-    note: "Card details are held by Stripe, not by us. Contact us for billing records.",
+    note: "Card details are held by our payment provider, not by us. Contact us for billing records.",
   };
 }
 export type MyData = Awaited<ReturnType<typeof getMyData>>;

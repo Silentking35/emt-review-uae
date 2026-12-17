@@ -139,10 +139,10 @@ export function buildDataPdf(data: MyData, password: string): Promise<Buffer> {
   }
 
   heading("What we don't hold");
-  text("Card numbers and bank details go directly to our payment provider, Stripe, and never reach us. Your password is stored only as a one-way hash, so we can't see it. If you used the free trial, we keep a one-way code made from your email (not the email itself) for 2 years so the trial stays one per person.");
+  text("Card numbers and bank details go directly to our payment provider and never reach us. Your password is stored only as a one-way hash, so we can't see it. If you used the free trial, we keep a one-way code made from your email (not the email itself) for 2 years so the trial stays one per person.");
 
   heading("Your rights");
-  text(`You can correct your name on your Account page, download this report again, or delete your account there. For anything else, including billing records, email ${CONTACT}. We answer within 30 days. You may also complain to the UAE Data Office.`);
+  text(`You can correct your name on your Account page, download this report again, or delete your account there. For anything else, including billing records, email ${CONTACT}. We answer within 30 days. You may also complain to the Philippine National Privacy Commission, or, if you live in the UAE, to the UAE Data Office.`);
   doc.moveDown(0.6);
   text("يمكنك تصحيح اسمك أو تنزيل هذا التقرير مرة أخرى أو حذف حسابك من صفحة الحساب. لأي طلب آخر راسلنا عبر البريد الإلكتروني، ونرد خلال ثلاثين يوماً.", { size: 10, align: "right" });
   // Numbers are written as words above: pdfkit has no bidi algorithm, so digits inside Arabic text come out reversed.

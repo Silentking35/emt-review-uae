@@ -40,7 +40,7 @@ export default async function Pricing({ searchParams }: PageProps<"/pricing">) {
           </div>
         ))}
       </div>
-      <p className="text-sm text-mute mt-6">Prices are in UAE dirhams (AED). Payments are processed securely by Stripe. See our <Link className="underline" href="/terms">terms</Link> and <Link className="underline" href="/refunds">refund policy</Link>. The free trial is once per person.</p>
+      <p className="text-sm text-mute mt-6">Prices shown are placeholders until online payment opens. Checkout will show the currency, total and any tax before you pay. See our <Link className="underline" href="/terms">terms</Link> and <Link className="underline" href="/refunds">refund policy</Link>. The free trial is once per person.</p>
     </div>
   );
 }

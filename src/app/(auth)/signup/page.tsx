@@ -1,6 +1,7 @@
 import Link from "next/link";
 import AuthCard from "@/components/AuthCard";
 import Notice from "@/components/Notice";
+import { TRIAL_DAYS } from "@/lib/constants";
 import { signUp } from "../actions";
 
 export const metadata = { title: "Sign up" };
@@ -10,6 +11,7 @@ export default async function Signup({ searchParams }: PageProps<"/signup">) {
   return (
     <AuthCard title="Create your account">
       <Notice error={typeof sp.error === "string" ? sp.error : undefined} />
+      <p className="mb-4 text-[15px]"><b>{TRIAL_DAYS} days free.</b> Your trial starts when you confirm your email and gives full access to every question and mock exam. No card needed and nothing is charged when it ends. One free trial per person.</p>
       <form action={signUp} className="grid gap-4">
         <label className="field">Full name<input className="input" name="full_name" autoComplete="name" required maxLength={120} /></label>
         <label className="field">Email<input className="input" name="email" type="email" autoComplete="email" required /></label>

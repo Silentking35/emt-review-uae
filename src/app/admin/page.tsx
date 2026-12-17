@@ -47,7 +47,7 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
       <h1 className="text-4xl font-extrabold mb-5">Admin</h1>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
         {stat(users?.length, "accounts")}
-        {stat(((users ?? []) as Row[]).filter((u) => active(subBy[u.id])).length, "active subscribers")}
+        {stat(((users ?? []) as Row[]).filter((u) => active(subBy[u.id]) && subBy[u.id]?.source !== "trial").length, `active subscribers · ${((users ?? []) as Row[]).filter((u) => active(subBy[u.id]) && subBy[u.id]?.source === "trial").length} on free trial`)}
         {stat(pending?.length, "waiting for review")}
         {stat(bankCount, `published questions · ${attemptCount ?? 0} quizzes taken`)}
       </div>
@@ -65,9 +65,9 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
               <div key={u.id} className="border border-line rounded-xl p-4 grid gap-3 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1.4fr)] items-center">
                 <div><b>{u.full_name || "No name"}</b><div className="text-sm text-mute break-all">{u.email}</div></div>
                 <div className="text-sm">
-                  {active(s) ? <span className="text-ok font-semibold">Active</span> : <span className="text-mute">No access</span>}
+                  {active(s) ? <span className="text-ok font-semibold">{s?.source === "trial" ? "Free trial" : "Active"}</span> : <span className="text-mute">{s?.source === "trial" ? "Trial ended" : "No access"}</span>}
                   {s?.plan ? ` · ${s.plan}` : ""}
-                  {s?.current_period_end && active(s) ? <div className="text-mute">until {new Date(s.current_period_end).toLocaleDateString("en-GB")}</div> : null}
+                  {s?.current_period_end && active(s) ? <div className="text-mute">until {new Date(s.current_period_end).toLocaleDateString("en-GB", { timeZone: "Asia/Dubai" })}</div> : null}
                 </div>
                 <div className="flex flex-wrap gap-2 items-center">
                   <form action={setRole} className="flex gap-2">
@@ -84,14 +84,14 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
                       <button className="btn !px-3">Grant</button>
                     </form>
                   )}
-                  {s?.source === "manual" && active(s) && (
+                  {(s?.source === "manual" || s?.source === "trial") && active(s) && (
                     <form action={revokeAccess}><input type="hidden" name="id" value={u.id} /><button className="text-bad underline text-sm cursor-pointer">Revoke</button></form>
                   )}
                 </div>
               </div>
             );
           })}
-          <p className="text-sm text-mute">Grant gives free or offline-paid access (for example bank transfer). Card subscriptions are managed automatically by Stripe.</p>
+          <p className="text-sm text-mute">Grant gives free or offline-paid access (for example bank transfer). Card subscriptions are managed automatically by Stripe. New students get a free trial automatically when they confirm their email; granting access replaces it.</p>
         </div>
       )}
 

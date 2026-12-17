@@ -17,6 +17,9 @@ export const TOPICS = {
 export type TopicKey = keyof typeof TOPICS;
 export const TOPIC_KEYS = Object.keys(TOPICS) as TopicKey[];
 
+// Free trial for new students. Must match the interval in supabase/migrations/0005_free_trial.sql.
+export const TRIAL_DAYS = 3;
+
 // Prices are placeholders until the owner sets them. Each plan maps to a Stripe Price id in env.
 export const PLANS = [
   { key: "monthly", name: "Monthly", price: "AED 99", per: "per month", env: "STRIPE_PRICE_MONTHLY" },

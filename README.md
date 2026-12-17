@@ -16,7 +16,7 @@ Access rules are enforced in the database with row-level security, not just in t
 
 ## Setup
 
-1. **Supabase**: create a project. In the SQL editor run `supabase/migrations/0001_init.sql`, then `0002_seed_questions.sql` (141 starter questions), then `0003_harden_functions.sql`, `0004_rls_initplan.sql` and `0005_instructor_videos.sql` (instructor requests, videos, the private `videos` storage bucket and the override log).
+1. **Supabase**: create a project. In the SQL editor run `supabase/migrations/0001_init.sql`, then `0002_seed_questions.sql` (141 starter questions), then `0003_harden_functions.sql`, `0004_rls_initplan.sql`, `0005_free_trial.sql` (once merged) and `0006_instructor_videos.sql` (instructor requests, videos, the private `videos` storage bucket and the override log).
    Under Authentication > URL configuration set the Site URL to your site and add `https://YOUR-SITE/auth/confirm` as a redirect URL.
 2. **Stripe**: create a product with three recurring prices (monthly, 3 months, 12 months, in AED). Add a webhook endpoint `https://YOUR-SITE/api/stripe/webhook` for `checkout.session.completed` and `customer.subscription.created/updated/deleted`. Turn on the customer portal.
 3. **Environment**: copy `.env.example` to `.env.local` (or set the same variables in Vercel) and fill them in.

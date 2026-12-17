@@ -1,69 +1,71 @@
-import Image from "next/image";
+import Link from "next/link";
+import { EXAMS, EXAM_KEYS, TOPICS, TOPIC_KEYS } from "@/lib/constants";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <section className="bg-red text-white">
+        <div className="wrap py-12 sm:py-16 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center">
+          <div>
+            <h1 className="text-4xl sm:text-[52px] font-extrabold leading-[1.05] mb-4">Pass your UAE EMT exam with confidence</h1>
+            <p className="text-lg opacity-95 max-w-xl mb-7">Practice questions, explanations and full mock exams for DOH, DCAS and MOH, with your progress tracked by topic on every device.</p>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/signup" className="btn !bg-white !text-red !border-white">Create free account</Link>
+              <Link href="/pricing" className="btn-ghost !text-white">See plans</Link>
+            </div>
+          </div>
+          <div className="bg-bg text-ink rounded-2xl p-5 sm:p-6 shadow-2xl" aria-hidden>
+            <div className="flex justify-between text-sm text-mute"><span>Question 4 of 20</span><span>Trauma</span></div>
+            <div className="h-2 bg-line rounded my-3"><i className="block h-full w-1/5 bg-red rounded" /></div>
+            <p className="text-lg font-semibold mb-3">Direct pressure is not stopping severe bleeding from a forearm. What is your next step?</p>
+            {["Elevate and wait", "Apply a tourniquet above the wound", "Apply ice"].map((o, i) => (
+              <div key={o} className={`flex gap-3 items-center border-2 rounded-xl px-3 py-2.5 mb-2 ${i === 1 ? "border-ok bg-okbg" : "border-line"}`}>
+                <span className={`size-7 rounded-full grid place-items-center text-sm font-extrabold ${i === 1 ? "bg-ok text-white" : "bg-line"}`}>{"ABC"[i]}</span>{o}
+              </div>
+            ))}
+            <div className="mt-3 rounded-xl bg-card px-3 py-2 border-l-4 border-ok text-[15px]"><b>Correct.</b> Apply it 5 to 7 cm above the wound, not over a joint, and note the time.</div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="stripes h-3" />
+      </section>
+
+      <section className="wrap py-12">
+        <h2 className="text-3xl font-extrabold mb-6">Three exam tracks, one subscription</h2>
+        <div className="grid gap-4 md:grid-cols-3">
+          {EXAM_KEYS.map((k) => (
+            <div key={k} className="panel">
+              <b className="text-3xl font-extrabold text-redd">{k}</b>
+              <p className="font-semibold mb-2">{EXAMS[k].sub}</p>
+              <p className="text-[15px] text-mute">{EXAMS[k].about}</p>
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="bg-card border-y border-line">
+        <div className="wrap py-12 grid gap-10 md:grid-cols-2">
+          <div>
+            <h2 className="text-3xl font-extrabold mb-4">Built around how you study</h2>
+            <ul className="grid gap-3 text-[17px]">
+              <li><b>Practice mode</b> shows the answer and the reasoning after every question.</li>
+              <li><b>Mock exams</b> of 50 or 100 questions weighted like each exam, marked at the end.</li>
+              <li><b>Progress tracking</b> by topic finds your weak spots and drills them.</li>
+              <li><b>Written by instructors</b> and reviewed before publishing.</li>
+              <li><b>Works on any phone.</b> Add it to your home screen like an app.</li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-xl font-extrabold mb-4">Topics covered</h2>
+            <div className="flex flex-wrap gap-2">{TOPIC_KEYS.map((t) => <span key={t} className="bg-bg border border-line rounded-full px-4 py-2">{TOPICS[t]}</span>)}</div>
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap py-12 text-center">
+        <h2 className="text-3xl font-extrabold mb-3">Ready to start?</h2>
+        <p className="text-mute mb-6">Create your account, choose a plan and start practising in minutes.</p>
+        <Link href="/signup" className="btn">Sign up</Link>
+      </section>
+    </>
   );
 }

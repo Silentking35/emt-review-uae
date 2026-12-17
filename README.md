@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EMT Review UAE
 
-## Getting Started
+Exam preparation platform for the UAE EMT exams (DOH, DCAS, MOH): student accounts, paid subscriptions, a super admin dashboard and an instructor workspace. Works in any phone browser and can be added to the home screen on Android and iPhone.
 
-First, run the development server:
+Built with Next.js 16, Supabase (database and sign-in) and Stripe (subscriptions).
+
+## Roles
+
+| Role | Can do |
+| --- | --- |
+| Student | Sign up, subscribe, practise, take mock exams, track progress |
+| Instructor | Everything a student can, plus write questions and suggest edits (admins review them) and see which questions students miss most |
+| Super admin | Everything, plus change roles, grant or revoke manual access, review and publish questions |
+
+Access rules are enforced in the database with row-level security, not just in the pages: students without an active subscription cannot read any question.
+
+## Setup
+
+1. **Supabase**: create a project. In the SQL editor run `supabase/migrations/0001_init.sql`, then `0002_seed_questions.sql` (141 starter questions).
+   Under Authentication > URL configuration set the Site URL to your site and add `https://YOUR-SITE/auth/confirm` as a redirect URL.
+2. **Stripe**: create a product with three recurring prices (monthly, 3 months, 12 months, in AED). Add a webhook endpoint `https://YOUR-SITE/api/stripe/webhook` for `checkout.session.completed` and `customer.subscription.created/updated/deleted`. Turn on the customer portal.
+3. **Environment**: copy `.env.example` to `.env.local` (or set the same variables in Vercel) and fill them in.
+4. **First admin**: sign up on the site, then run in the Supabase SQL editor:
+   `update profiles set role = 'admin' where email = 'you@example.com';`
+
+## Develop
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Before launch
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Set real plan prices in `src/lib/constants.ts` to match your Stripe prices.
+- Have a UAE lawyer review the draft terms, privacy and refund pages (`src/app/terms`, `privacy`, `refunds`) and fill in the emirate.

@@ -1,49 +1,57 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
 import Notice from "@/components/Notice";
 import { getViewer } from "@/lib/auth";
-import { TRIAL_DAYS, type Question } from "@/lib/constants";
-import { formatUaeTime } from "@/lib/trial";
-import { VIDEO_COLUMNS, type Playable, type Video } from "@/lib/video";
-import { toPlayable } from "@/lib/videos-server";
-import Study, { type Attempt } from "./Study";
+import { EXAMS, EXAM_KEYS, type ExamKey } from "@/lib/constants";
+import { LAST_EXAM_COOKIE, examFromSlug, examSlug } from "@/lib/exams";
+import { Locked, TrialBanner } from "./Locked";
 
-export const metadata = { title: "Study" };
+export const metadata = { title: "Choose your exam" };
 
-export default async function StudyPage({ searchParams }: PageProps<"/study">) {
+// The signed-in home: sign-in, email confirmation and the installed app all open here.
+// The student picks one exam; its own menu (mock exam, practice, progress) opens at /study/<exam>.
+export default async function ChooseExam({ searchParams }: PageProps<"/study">) {
   const sp = await searchParams;
-  const { supabase, profile, access, hasAccess, onTrial } = await getViewer();
-  const trialOver = !hasAccess && access?.source === "trial";
-  if (!hasAccess) {
-    return (
-      <div className="wrap py-14">
-        <div className="panel max-w-xl">
-          <h1 className="text-3xl font-extrabold mb-3">{trialOver ? "Your free trial has ended" : "Unlock the question bank"}</h1>
-          <p className="mb-5">Hi{profile?.full_name ? ` ${profile.full_name}` : ""}. {trialOver ? `Thanks for trying us for ${TRIAL_DAYS} days. Your progress is saved. ` : ""}Subscribe to get every DOH, DCAS and MOH practice question, mock exams and progress tracking.</p>
-          <Link className="btn" href="/pricing">See plans</Link>
-        </div>
-      </div>
-    );
-  }
-  const [{ data: questions }, { data: attempts }, { data: videoRows }] = await Promise.all([
-    supabase.from("questions").select("id, topic, exams, question, options, answer, explanation").eq("status", "published"),
-    supabase.from("attempts").select("id, exam, topic, mode, score, total, results, created_at").eq("user_id", profile!.id).order("created_at", { ascending: false }).limit(200),
-    supabase.from("videos").select(VIDEO_COLUMNS).eq("status", "published").not("question_id", "is", null).order("updated_at", { ascending: false }).returns<Video[]>(),
+  const { supabase, profile, hasAccess } = await getViewer();
+  if (!hasAccess) return <Locked />;
+  const [jar, { data }] = await Promise.all([
+    cookies(),
+    supabase.from("attempts").select("exam, score, total").eq("user_id", profile!.id).order("created_at", { ascending: false }).limit(200),
   ]);
-  // One video per question (the newest) shows under its explanation in practice mode.
-  const playable = await toPlayable(supabase, videoRows ?? []);
-  const videos: Record<string, Playable> = {};
-  for (const v of videoRows ?? []) if (v.question_id && !videos[v.question_id]) videos[v.question_id] = playable[v.id];
+  const last = examFromSlug(jar.get(LAST_EXAM_COOKIE)?.value);
+  const sum: Partial<Record<ExamKey, { quizzes: number; ok: number; n: number }>> = {};
+  for (const a of data ?? []) {
+    const s = (sum[a.exam as ExamKey] ??= { quizzes: 0, ok: 0, n: 0 });
+    s.quizzes++; s.ok += a.score; s.n += a.total;
+  }
+  const first = profile?.full_name?.split(" ")[0];
+
   return (
     <div className="wrap py-6 sm:py-10">
       <Notice message={typeof sp.message === "string" ? sp.message : undefined} />
-      {onTrial && access?.current_period_end && (
-        <div className="panel !py-3 mb-4 flex flex-wrap gap-3 items-center justify-between">
-          <p><b>Free trial</b> · full access until {formatUaeTime(access.current_period_end)}. Nothing is charged when it ends.</p>
-          <Link className="btn-ghost !py-2" href="/pricing">See plans</Link>
-        </div>
-      )}
-      <Study questions={(questions ?? []) as Question[]} attempts={(attempts ?? []) as Attempt[]} videos={videos} />
-      <p className="mt-6"><Link href="/videos" className="text-blued underline">Browse all explanatory videos</Link></p>
+      <TrialBanner />
+      <h1 className="text-3xl sm:text-4xl font-extrabold mb-1">{first ? `Hi ${first}, which` : "Which"} exam are you preparing for?</h1>
+      <p className="text-mute mb-6">Pick one to open its mock exams, practice and progress. You can switch at any time.</p>
+      <ul className="grid gap-4 md:grid-cols-3">
+        {EXAM_KEYS.map((k) => {
+          const s = sum[k];
+          return (
+            <li key={k}>
+              <Link href={`/study/${examSlug(k)}`} className={`group flex md:flex-col gap-4 items-center md:items-start h-full rounded-2xl border-2 bg-card p-4 sm:p-6 hover:border-blue focus-visible:border-blue ${last === k ? "border-blue" : "border-line"}`}>
+                <span className="flex-none grid place-items-center size-16 sm:size-20 rounded-2xl bg-blue text-white text-xl sm:text-2xl font-extrabold">{k}</span>
+                <span className="flex-1 grid gap-0.5">
+                  {last === k && <span className="justify-self-start bg-yel text-[#16171a] rounded px-2 text-xs font-bold uppercase tracking-wide">Continue</span>}
+                  <b className="text-lg sm:text-xl font-extrabold leading-tight">{EXAMS[k].title}</b>
+                  <span className="text-[15px] text-mute">{EXAMS[k].authority}</span>
+                  <span className="text-sm mt-1">{s ? `${s.quizzes} quiz${s.quizzes === 1 ? "" : "zes"} · ${Math.round((s.ok / Math.max(1, s.n)) * 100)}% correct` : "Not started yet"}</span>
+                </span>
+                <span aria-hidden className="text-3xl text-blued md:hidden">›</span>
+                <span className="hidden md:inline-flex btn mt-auto w-full">Open {k}</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

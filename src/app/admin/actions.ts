@@ -30,7 +30,7 @@ export async function grantAccess(formData: FormData) {
 
 export async function revokeAccess(formData: FormData) {
   const { supabase } = await requireRole(["admin"]);
-  await supabase.from("subscriptions").update({ status: "canceled", updated_at: new Date().toISOString() }).eq("user_id", String(formData.get("id"))).eq("source", "manual");
+  await supabase.from("subscriptions").update({ status: "canceled", updated_at: new Date().toISOString() }).eq("user_id", String(formData.get("id"))).in("source", ["manual", "trial"]);
   done();
 }
 

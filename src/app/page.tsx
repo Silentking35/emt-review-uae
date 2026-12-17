@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { EXAMS, EXAM_KEYS, TOPICS, TOPIC_KEYS } from "@/lib/constants";
+import { EXAMS, EXAM_KEYS, TOPICS, TOPIC_KEYS, TRIAL_DAYS } from "@/lib/constants";
 
 export default function Home() {
   return (
@@ -10,9 +10,10 @@ export default function Home() {
             <h1 className="text-4xl sm:text-[52px] font-extrabold leading-[1.05] mb-4">Pass your UAE EMT exam with confidence</h1>
             <p className="text-lg opacity-95 max-w-xl mb-7">Practice questions, explanations and full mock exams for DOH, DCAS and MOH, with your progress tracked by topic on every device.</p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/signup" className="btn !bg-yel !text-blue !border-yel">Create free account</Link>
+              <Link href="/signup" className="btn !bg-yel !text-blue !border-yel">Start {TRIAL_DAYS}-day free trial</Link>
               <Link href="/pricing" className="btn-ghost !text-white">See plans</Link>
             </div>
+            <p className="text-sm opacity-90 mt-3">No card needed. Nothing is charged when the trial ends.</p>
           </div>
           <div className="bg-bg text-ink rounded-2xl p-5 sm:p-6 shadow-2xl" aria-hidden>
             <div className="flex justify-between text-sm text-mute"><span>Question 4 of 20</span><span>Trauma</span></div>
@@ -63,8 +64,8 @@ export default function Home() {
 
       <section className="wrap py-12 text-center">
         <h2 className="text-3xl font-extrabold mb-3">Ready to start?</h2>
-        <p className="text-mute mb-6">Create your account, choose a plan and start practising in minutes.</p>
-        <Link href="/signup" className="btn">Sign up</Link>
+        <p className="text-mute mb-6">Create your account and practise free for {TRIAL_DAYS} days. Choose a plan when you are ready.</p>
+        <Link href="/signup" className="btn">Start free trial</Link>
       </section>
     </>
   );

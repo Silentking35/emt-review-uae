@@ -29,12 +29,12 @@ export async function signUp(formData: FormData) {
     password,
     options: {
       data: { full_name: String(formData.get("full_name") || "").trim().slice(0, 120) },
-      emailRedirectTo: `${siteUrl()}/auth/confirm?next=/pricing`,
+      emailRedirectTo: `${siteUrl()}/auth/confirm?next=/study`,
     },
   });
   if (error) redirect(q("/signup", "error", error.message));
-  if (data.session) redirect("/pricing");
-  redirect(q("/login", "message", "Check your email to confirm your account, then log in."));
+  if (data.session) redirect("/study");
+  redirect(q("/login", "message", "Check your email to confirm your account. Your free trial starts when you confirm."));
 }
 
 export async function forgotPassword(formData: FormData) {

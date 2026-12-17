@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { getViewer } from "@/lib/auth";
+import { formatUaeTime } from "@/lib/trial";
 import { openBillingPortal } from "../billing-actions";
 import { updateName } from "./actions";
 
 export const metadata = { title: "Account" };
 
 export default async function Account() {
-  const { profile, access, hasAccess } = await getViewer();
+  const { profile, access, hasAccess, onTrial } = await getViewer();
   const end = access?.current_period_end ? new Date(access.current_period_end).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : null;
   return (
     <div className="wrap py-10 grid gap-6 lg:grid-cols-2">
@@ -20,7 +21,12 @@ export default async function Account() {
       </section>
       <section className="panel">
         <h2 className="text-2xl font-extrabold mb-3">Subscription</h2>
-        {access && hasAccess ? (
+        {onTrial && access?.current_period_end ? (
+          <>
+            <p className="mb-1"><b className="text-ok">Free trial</b></p>
+            <p className="text-mute mb-4">Full access until {formatUaeTime(access.current_period_end)}. No card is on file and nothing is charged when it ends. <Link href="/pricing" className="text-blued underline">See plans</Link></p>
+          </>
+        ) : access && hasAccess ? (
           <>
             <p className="mb-1"><b className="text-ok">Active</b>{access.plan ? ` · ${access.plan}` : ""}{access.source === "manual" ? " · granted by admin" : ""}</p>
             {end && <p className="text-mute mb-4">{access.cancel_at_period_end ? "Ends" : "Renews"} on {end}</p>}
@@ -28,7 +34,7 @@ export default async function Account() {
         ) : profile?.role !== "student" ? (
           <p className="mb-4">Staff accounts have full access.</p>
         ) : (
-          <p className="mb-4">No active subscription. <Link href="/pricing" className="text-blued underline">See plans</Link></p>
+          <p className="mb-4">{access?.source === "trial" ? "Your free trial has ended. " : ""}No active subscription. <Link href="/pricing" className="text-blued underline">See plans</Link></p>
         )}
         {access?.source === "stripe" && (
           <form action={openBillingPortal}><button className="btn">Manage billing</button></form>

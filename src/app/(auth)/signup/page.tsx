@@ -16,11 +16,11 @@ export default async function Signup({ searchParams }: PageProps<"/signup">) {
         <label className="field">Password (8+ characters)<input className="input" name="password" type="password" autoComplete="new-password" minLength={8} required /></label>
         <label className="flex gap-3 items-start text-[15px]">
           <input type="checkbox" name="agree" required className="mt-1 size-5 accent-red" />
-          <span>I agree to the <Link className="text-redd underline" href="/terms">terms</Link> and <Link className="text-redd underline" href="/privacy">privacy policy</Link>.</span>
+          <span>I agree to the <Link className="text-blued underline" href="/terms">terms</Link> and <Link className="text-blued underline" href="/privacy">privacy policy</Link>.</span>
         </label>
         <button className="btn">Create account</button>
       </form>
-      <p className="mt-5 text-[15px]">Already have an account? <Link className="text-redd underline" href="/login">Log in</Link></p>
+      <p className="mt-5 text-[15px]">Already have an account? <Link className="text-blued underline" href="/login">Log in</Link></p>
     </AuthCard>
   );
 }

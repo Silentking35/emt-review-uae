@@ -4,19 +4,19 @@ import { EXAMS, EXAM_KEYS, TOPICS, TOPIC_KEYS } from "@/lib/constants";
 export default function Home() {
   return (
     <>
-      <section className="bg-red text-white">
+      <section className="bg-blue text-white on-blue">
         <div className="wrap py-12 sm:py-16 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center">
           <div>
             <h1 className="text-4xl sm:text-[52px] font-extrabold leading-[1.05] mb-4">Pass your UAE EMT exam with confidence</h1>
             <p className="text-lg opacity-95 max-w-xl mb-7">Practice questions, explanations and full mock exams for DOH, DCAS and MOH, with your progress tracked by topic on every device.</p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/signup" className="btn !bg-white !text-red !border-white">Create free account</Link>
+              <Link href="/signup" className="btn !bg-yel !text-blue !border-yel">Create free account</Link>
               <Link href="/pricing" className="btn-ghost !text-white">See plans</Link>
             </div>
           </div>
           <div className="bg-bg text-ink rounded-2xl p-5 sm:p-6 shadow-2xl" aria-hidden>
             <div className="flex justify-between text-sm text-mute"><span>Question 4 of 20</span><span>Trauma</span></div>
-            <div className="h-2 bg-line rounded my-3"><i className="block h-full w-1/5 bg-red rounded" /></div>
+            <div className="h-2 bg-line rounded my-3"><i className="block h-full w-1/5 bg-blue rounded" /></div>
             <p className="text-lg font-semibold mb-3">Direct pressure is not stopping severe bleeding from a forearm. What is your next step?</p>
             {["Elevate and wait", "Apply a tourniquet above the wound", "Apply ice"].map((o, i) => (
               <div key={o} className={`flex gap-3 items-center border-2 rounded-xl px-3 py-2.5 mb-2 ${i === 1 ? "border-ok bg-okbg" : "border-line"}`}>
@@ -34,7 +34,7 @@ export default function Home() {
         <div className="grid gap-4 md:grid-cols-3">
           {EXAM_KEYS.map((k) => (
             <div key={k} className="panel">
-              <b className="text-3xl font-extrabold text-redd">{k}</b>
+              <b className="text-3xl font-extrabold text-blued">{k}</b>
               <p className="font-semibold mb-2">{EXAMS[k].sub}</p>
               <p className="text-[15px] text-mute">{EXAMS[k].about}</p>
             </div>

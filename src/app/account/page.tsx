@@ -28,7 +28,7 @@ export default async function Account() {
         ) : profile?.role !== "student" ? (
           <p className="mb-4">Staff accounts have full access.</p>
         ) : (
-          <p className="mb-4">No active subscription. <Link href="/pricing" className="text-redd underline">See plans</Link></p>
+          <p className="mb-4">No active subscription. <Link href="/pricing" className="text-blued underline">See plans</Link></p>
         )}
         {access?.source === "stripe" && (
           <form action={openBillingPortal}><button className="btn">Manage billing</button></form>

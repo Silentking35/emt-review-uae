@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "EMT Review", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { themeColor: "#c8102e", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#0b3d91", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

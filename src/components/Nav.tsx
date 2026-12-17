@@ -6,7 +6,7 @@ export default async function Nav() {
   const { user, profile } = await getViewer();
   const role = profile?.role;
   return (
-    <header className="bg-red text-white relative">
+    <header className="bg-blue text-white relative on-blue">
       <div className="wrap flex flex-wrap items-center justify-between gap-3 py-3 pb-5">
         <Link href="/" className="text-xl font-extrabold tracking-tight">EMT Review UAE</Link>
         <nav className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[15px] font-semibold">
@@ -22,7 +22,7 @@ export default async function Nav() {
             <>
               <Link href="/pricing">Pricing</Link>
               <Link href="/login">Log in</Link>
-              <Link href="/signup" className="bg-white text-red rounded-lg px-3 py-1.5">Sign up</Link>
+              <Link href="/signup" className="bg-yel text-blue rounded-lg px-3 py-1.5">Sign up</Link>
             </>
           )}
         </nav>
@@ -34,7 +34,7 @@ export default async function Nav() {
 
 export function NavShell() {
   return (
-    <header className="bg-red text-white relative">
+    <header className="bg-blue text-white relative on-blue">
       <div className="wrap py-3 pb-5"><Link href="/" className="text-xl font-extrabold tracking-tight">EMT Review UAE</Link></div>
       <div className="stripes absolute inset-x-0 bottom-0 h-2" />
     </header>

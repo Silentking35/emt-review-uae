@@ -36,10 +36,10 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
     : [];
 
   const stat = (n: number | null | undefined, l: string) => (
-    <div className="panel !p-4"><b className="block text-3xl font-extrabold text-redd">{n ?? 0}</b><span className="text-sm text-mute">{l}</span></div>
+    <div className="panel !p-4"><b className="block text-3xl font-extrabold text-blued">{n ?? 0}</b><span className="text-sm text-mute">{l}</span></div>
   );
   const tabLink = (k: string, l: string) => (
-    <Link href={`/admin?tab=${k}`} className={`px-4 py-2 rounded-lg font-semibold ${tab === k ? "bg-red text-white" : "border border-line"}`}>{l}</Link>
+    <Link href={`/admin?tab=${k}`} className={`px-4 py-2 rounded-lg font-semibold ${tab === k ? "bg-blue text-white" : "border border-line"}`}>{l}</Link>
   );
 
   return (
@@ -123,18 +123,18 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
 
       {tab === "bank" && (
         <div className="grid gap-2">
-          <p className="text-sm text-mute mb-2">Showing {bank.length} questions (published and unpublished). <Link className="text-redd underline" href="/instructor">Write a new one</Link></p>
+          <p className="text-sm text-mute mb-2">Showing {bank.length} questions (published and unpublished). <Link className="text-blued underline" href="/instructor">Write a new one</Link></p>
           {bank.map((q) => (
             <div key={q.id} className="border border-line rounded-xl p-3 flex flex-wrap justify-between gap-3 items-center">
               <div className="flex-1"><span className="text-sm text-mute">{TOPICS[q.topic as keyof typeof TOPICS]} · {q.exams.join(", ")}{q.status === "draft" ? " · unpublished" : ""}</span><p className={q.status === "draft" ? "text-mute" : ""}>{q.question}</p></div>
               <div className="flex gap-3 text-sm">
                 {q.status === "published" ? (
                   <>
-                    <Link className="text-redd underline" href={`/instructor?suggest=${q.id}`}>Edit</Link>
+                    <Link className="text-blued underline" href={`/instructor?suggest=${q.id}`}>Edit</Link>
                     <form action={unpublish}><input type="hidden" name="id" value={q.id} /><button className="text-mute underline cursor-pointer">Unpublish</button></form>
                   </>
                 ) : (
-                  <form action={reviewQuestion}><input type="hidden" name="id" value={q.id} /><button className="text-redd underline cursor-pointer" name="decision" value="approve">Publish</button></form>
+                  <form action={reviewQuestion}><input type="hidden" name="id" value={q.id} /><button className="text-blued underline cursor-pointer" name="decision" value="approve">Publish</button></form>
                 )}
               </div>
             </div>

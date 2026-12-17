@@ -16,7 +16,7 @@ export default async function Practice({ params, searchParams }: PageProps<"/stu
   return (
     <div className="wrap py-6 sm:py-8">
       <Quiz key={`${topic}-${count}-${sp.start}`} exam={exam} kind="practice" questions={questions} videos={videos} initialTopic={topic} initialCount={count} autoStart={sp.start === "1"} />
-      <p className="text-sm text-mute mt-3">Original practice questions, not real exam items. Follow your own service&apos;s protocols where they differ.</p>
+      <p className="text-sm text-mute mt-3 max-w-3xl mx-auto">Original practice questions, not real exam items. Follow your own service&apos;s protocols where they differ.</p>
     </div>
   );
 }

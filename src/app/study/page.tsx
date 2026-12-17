@@ -37,10 +37,10 @@ export default async function ChooseExam({ searchParams }: PageProps<"/study">) 
           const s = sum[k];
           return (
             <li key={k}>
-              <Link href={`/study/${examSlug(k)}`} className={`group flex md:flex-col gap-4 items-center md:items-start h-full rounded-2xl border-2 bg-card p-4 sm:p-6 hover:border-blue focus-visible:border-blue ${last === k ? "border-blue" : "border-line"}`}>
+              <Link href={`/study/${examSlug(k)}`} className={`group flex md:flex-col gap-4 items-center md:items-start h-full rounded-2xl border-2 bg-card p-4 sm:p-6 motion-safe:transition-colors hover:border-blue focus-visible:border-blue ${last === k ? "border-blue" : "border-line"}`}>
                 <span className="flex-none grid place-items-center size-16 sm:size-20 rounded-2xl bg-blue text-white text-xl sm:text-2xl font-extrabold">{k}</span>
                 <span className="flex-1 grid gap-0.5">
-                  {last === k && <span className="justify-self-start bg-yel text-[#16171a] rounded px-2 text-xs font-bold uppercase tracking-wide">Continue</span>}
+                  {last === k && <span className="justify-self-start bg-yel text-[#1a2232] rounded px-2 text-xs font-bold uppercase tracking-wide">Continue</span>}
                   <b className="text-lg sm:text-xl font-extrabold leading-tight">{EXAMS[k].title}</b>
                   <span className="text-[15px] text-mute">{EXAMS[k].authority}</span>
                   <span className="text-sm mt-1">{s ? `${s.quizzes} quiz${s.quizzes === 1 ? "" : "zes"} · ${Math.round((s.ok / Math.max(1, s.n)) * 100)}% correct` : "Not started yet"}</span>

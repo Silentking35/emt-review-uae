@@ -44,7 +44,7 @@ export default async function Progress({ params }: PageProps<"/study/[exam]/prog
           <h2 className="text-xl font-extrabold mb-3">Recent quizzes</h2>
           <ul className="grid gap-1.5">{attempts.slice(0, 15).map((a) => (
             <li key={a.id} className="flex justify-between gap-3 border-b border-line pb-1.5">
-              <span>{day(a.created_at)} · {a.mode === "exam" ? <b className="text-redd">Mock exam</b> : "Practice"} · {a.topic === "all" ? "All topics" : TOPICS[a.topic as TopicKey]}</span>
+              <span>{day(a.created_at)} · {a.mode === "exam" ? <b className="text-blued">Mock exam</b> : "Practice"} · {a.topic === "all" ? "All topics" : TOPICS[a.topic as TopicKey]}</span>
               <b className="tabular-nums">{a.score}/{a.total}</b>
             </li>))}</ul>
         </section>

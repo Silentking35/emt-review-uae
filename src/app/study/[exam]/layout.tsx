@@ -20,7 +20,7 @@ export default async function ExamLayout({ children, params }: LayoutProps<"/stu
   return (
     <>
       <RememberExam slug={slug} />
-      <div className="bg-card border-b border-line">
+      <div className="chrome bg-card border-b border-line">
         <div className="wrap py-3 flex items-center gap-3">
           <span className="flex-none grid place-items-center size-11 rounded-xl bg-blue text-white text-sm font-extrabold">{exam}</span>
           <span className="flex-1 leading-tight">

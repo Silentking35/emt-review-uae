@@ -16,7 +16,7 @@ export default function QuestionForm({ q, replaces, isAdmin, back }: { q?: Parti
         <fieldset className="field"><legend className="mb-1">Exams</legend>
           <div className="flex gap-4 min-h-11 items-center text-ink">
             {EXAM_KEYS.map((e) => (
-              <label key={e} className="flex items-center gap-2"><input type="checkbox" name="exams" value={e} defaultChecked={q?.exams ? q.exams.includes(e) : true} className="size-5 accent-red" />{e}</label>
+              <label key={e} className="flex items-center gap-2"><input type="checkbox" name="exams" value={e} defaultChecked={q?.exams ? q.exams.includes(e) : true} className="size-5 accent-blue" />{e}</label>
             ))}
           </div>
         </fieldset>
@@ -25,7 +25,7 @@ export default function QuestionForm({ q, replaces, isAdmin, back }: { q?: Parti
       <fieldset className="grid gap-2"><legend className="text-sm text-mute mb-1">Options (select the correct one)</legend>
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className="flex gap-3 items-center">
-            <input type="radio" name="answer" value={i} defaultChecked={(q?.answer ?? 0) === i} aria-label={`Option ${"ABCD"[i]} is correct`} className="size-5 accent-red flex-none" />
+            <input type="radio" name="answer" value={i} defaultChecked={(q?.answer ?? 0) === i} aria-label={`Option ${"ABCD"[i]} is correct`} className="size-5 accent-blue flex-none" />
             <input className="input" name={`opt${i}`} defaultValue={q?.options?.[i]} placeholder={`Option ${"ABCD"[i]}`} required maxLength={300} />
           </div>
         ))}

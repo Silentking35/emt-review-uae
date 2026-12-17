@@ -21,15 +21,24 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "EMT Review", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { themeColor: "#0b3d91", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = {
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#0b3d91" }, { media: "(prefers-color-scheme: dark)", color: "#0d1a30" }],
+  width: "device-width",
+  initialScale: 1,
+};
+
+// Sets light or dark before the first paint, so the page never flashes the wrong colours.
+// A saved choice (theme switch in the header) wins; otherwise it follows the phone or computer setting.
+const themeScript = `(function(){try{var d=document.documentElement,s=localStorage.getItem("theme"),m=matchMedia("(prefers-color-scheme: dark)");function a(){d.dataset.theme=localStorage.getItem("theme")||(m.matches?"dark":"light")}a();if(!s)m.addEventListener("change",a)}catch(e){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${archivo.variable} h-full antialiased`}>
+    <html lang="en" className={`${archivo.variable} h-full antialiased`} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body className="min-h-full flex flex-col font-sans text-base leading-relaxed">
         <Suspense fallback={<NavShell />}><Nav /></Suspense>
         <main className="flex-1"><Suspense fallback={<div className="wrap py-16 text-mute">Loading…</div>}>{children}</Suspense></main>
-        <footer className="border-t border-line text-mute text-sm py-6">
+        <footer className="chrome border-t border-line text-mute text-sm py-6">
           <div className="wrap flex flex-wrap gap-x-5 gap-y-2 justify-between">
             <span>Original practice questions. Not affiliated with DOH, DCAS or MOHAP.</span>
             <span className="flex gap-4"><Link href="/terms">Terms</Link><Link href="/privacy">Privacy</Link><Link href="/refunds">Refunds</Link></span>

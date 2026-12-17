@@ -18,7 +18,7 @@ export default async function Signup({ searchParams }: PageProps<"/signup">) {
         <label className="field">Email<input className="input" name="email" type="email" autoComplete="email" required /></label>
         <label className="field">Password (8+ characters)<input className="input" name="password" type="password" autoComplete="new-password" minLength={8} required /></label>
         <label className="flex gap-3 items-start text-[15px]">
-          <input type="checkbox" name="agree" required className="mt-1 size-5 accent-red" />
+          <input type="checkbox" name="agree" required className="mt-1 size-5 accent-blue" />
           <span>I agree to the <Link className="text-blued underline" href="/terms">terms</Link> (including the free trial terms) and <Link className="text-blued underline" href="/privacy">privacy policy</Link>.</span>
         </label>
         <button className="btn">Create account</button>

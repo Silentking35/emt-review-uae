@@ -27,20 +27,20 @@ export default function ExamTabs({ slug }: { slug: string }) {
   const on = (h: string) => (h === base ? path === base : path.startsWith(h));
   return (
     <>
-      <nav aria-label="Exam sections" className="hidden sm:block">
+      <nav aria-label="Exam sections" className="chrome hidden sm:block">
         <div className="wrap flex gap-1">
           {tabs.map((t) => (
             <Link key={t.href} href={t.href} aria-current={on(t.href) ? "page" : undefined}
-              className={`px-4 py-2.5 font-semibold border-b-4 ${on(t.href) ? "border-red text-blued" : "border-transparent text-mute hover:text-ink"}`}>{t.label}</Link>
+              className={`px-4 py-2.5 font-semibold border-b-4 ${on(t.href) ? "border-blue text-blued" : "border-transparent text-mute hover:text-ink"}`}>{t.label}</Link>
           ))}
         </div>
       </nav>
-      <nav aria-label="Exam sections" className="sm:hidden fixed inset-x-0 bottom-0 z-20 bg-bg border-t border-line pb-[env(safe-area-inset-bottom)]">
+      <nav aria-label="Exam sections" className="chrome sm:hidden fixed inset-x-0 bottom-0 z-20 bg-bg border-t border-line pb-[env(safe-area-inset-bottom)]">
         <div className="grid grid-cols-4">
           {tabs.map((t) => (
             <Link key={t.href} href={t.href} aria-current={on(t.href) ? "page" : undefined}
               className={`flex flex-col items-center gap-0.5 pt-2 pb-2 min-h-14 text-xs font-semibold ${on(t.href) ? "text-blued" : "text-mute"}`}>
-              <span className={`rounded-full px-4 py-0.5 ${on(t.href) ? "bg-yel text-[#16171a]" : ""}`}><Icon d={t.icon} /></span>{t.label}
+              <span className={`rounded-full px-4 py-0.5 ${on(t.href) ? "bg-soft text-blued" : ""}`}><Icon d={t.icon} /></span>{t.label}
             </Link>
           ))}
         </div>

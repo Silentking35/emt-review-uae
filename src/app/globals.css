@@ -1,24 +1,69 @@
 @import "tailwindcss";
 
+/*
+  Colour system. Brand colours are blue, red, yellow and white, used with restraint:
+  - Blue is the working colour: header, main buttons, links, selection. It reads as calm and steady.
+  - Red is kept for wrong answers, warnings and deleting things, so it always means "stop and look".
+  - Yellow is a small highlight only (Continue badge, focus ring on dark backgrounds).
+  - Green means correct.
+  Backgrounds are a soft off-white (light) or a blue-tinted charcoal (dark), never pure white or black,
+  and text is a deep navy-grey rather than black, which lowers glare on long study sessions.
+  data-theme on <html> is set before first paint by the script in layout.tsx.
+*/
 :root {
-  --bg: #ffffff;
-  --ink: #16171a;
-  --mute: #5c5f66;
-  --card: #f5f5f6;
-  --line: #dcdde0;
-  --ok: #0b7a3e;
-  --okbg: #e3f5ea;
-  --bad: #b3122b;
-  --badbg: #fde6ea;
-  --redd: #a00d25;
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --soft: #edf2fa;
+  --line: #e0e4eb;
+  --ink: #1a2232;
+  --mute: #586274;
+  --head: #0b3d91;
+  --blue: #0b3d91;
+  --blueh: #0a3580;
   --blued: #0b3d91;
+  --red: #c8102e;
+  --redd: #a3142b;
+  --yel: #ffd23f;
+  --ok: #0f7a43;
+  --okbg: #e7f4ec;
+  --bad: #b42335;
+  --badbg: #fbeaec;
+  --warn: #8a5a00;
+  --warnbg: #fdf3d7;
   --focus: #0b3d91;
 }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f141c;
+  --card: #161d28;
+  --soft: #1a2638;
+  --line: #273246;
+  --ink: #e3e7ee;
+  --mute: #98a2b3;
+  --head: #0d1a30;
+  --blue: #2f62c2;
+  --blueh: #3a6fd2;
+  --blued: #8fb4ff;
+  --red: #d8404f;
+  --redd: #ff8a96;
+  --ok: #52c48c;
+  --okbg: #11281d;
+  --bad: #f07a85;
+  --badbg: #34161b;
+  --warn: #f0c75a;
+  --warnbg: #2e2612;
+  --focus: #ffd23f;
+}
+
+/* Without JavaScript, follow the system setting. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #121214; --ink: #f2f2f3; --mute: #a4a7ad; --card: #1d1d21; --line: #34353b;
-    --ok: #3ccb7f; --okbg: #12301f; --bad: #ff6b7d; --badbg: #3a1219; --redd: #ff5c70;
-    --blued: #8db8ff; --focus: #ffd23f;
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #0f141c; --card: #161d28; --soft: #1a2638; --line: #273246; --ink: #e3e7ee; --mute: #98a2b3;
+    --head: #0d1a30; --blue: #2f62c2; --blueh: #3a6fd2; --blued: #8fb4ff; --red: #d8404f; --redd: #ff8a96;
+    --ok: #52c48c; --okbg: #11281d; --bad: #f07a85; --badbg: #34161b; --warn: #f0c75a; --warnbg: #2e2612; --focus: #ffd23f;
   }
 }
 
@@ -27,16 +72,20 @@
   --color-ink: var(--ink);
   --color-mute: var(--mute);
   --color-card: var(--card);
+  --color-soft: var(--soft);
   --color-line: var(--line);
+  --color-head: var(--head);
   --color-ok: var(--ok);
   --color-okbg: var(--okbg);
   --color-bad: var(--bad);
   --color-badbg: var(--badbg);
+  --color-warn: var(--warn);
+  --color-warnbg: var(--warnbg);
   --color-redd: var(--redd);
   --color-blued: var(--blued);
-  --color-blue: #0b3d91;
-  --color-red: #c8102e;
-  --color-yel: #ffd23f;
+  --color-blue: var(--blue);
+  --color-red: var(--red);
+  --color-yel: var(--yel);
   --font-sans: var(--font-archivo), system-ui, sans-serif;
 }
 
@@ -46,13 +95,23 @@ body { background: var(--bg); color: var(--ink); }
 input, select, textarea { font-size: 16px; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .on-blue { --focus: #ffd23f; }
+a { text-underline-offset: 3px; }
+
+/* Theme switch icon: show the moon in light mode, the sun in dark mode. */
+.theme-sun { display: none; }
+:root[data-theme="dark"] .theme-sun { display: block; }
+:root[data-theme="dark"] .theme-moon { display: none; }
+
+/* Focus mode: while a quiz is running, the site header, footer and exam menu step aside. */
+:root[data-focus] .chrome { display: none; }
 
 @layer components {
-  .btn { @apply inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-lg font-semibold bg-red text-white border-2 border-red cursor-pointer disabled:opacity-50 disabled:cursor-default; }
-  .btn-ghost { @apply inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-lg font-semibold border-2 border-current text-blued bg-transparent cursor-pointer disabled:opacity-50; }
+  .btn { @apply motion-safe:transition-colors inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-lg font-semibold bg-blue text-white border-2 border-blue cursor-pointer hover:bg-(--blueh) hover:border-(--blueh) disabled:opacity-50 disabled:cursor-default disabled:hover:bg-blue; }
+  .btn-danger { @apply motion-safe:transition-colors inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-lg font-semibold bg-red text-white border-2 border-red cursor-pointer disabled:opacity-50 disabled:cursor-default; }
+  .btn-ghost { @apply motion-safe:transition-colors inline-flex items-center justify-center gap-2 min-h-11 px-5 rounded-lg font-semibold border-2 border-line text-blued bg-card cursor-pointer hover:border-blued disabled:opacity-50 disabled:hover:border-line; }
   .field { @apply flex flex-col gap-1 text-sm text-mute; }
-  .input { @apply w-full min-h-11 px-3 py-2 rounded-lg border border-line bg-bg text-ink text-base; }
+  .input { @apply w-full min-h-11 px-3 py-2 rounded-lg border border-line bg-card text-ink text-base; }
   .panel { @apply bg-card border border-line rounded-2xl p-5 sm:p-7; }
   .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
-  .stripes { background: repeating-linear-gradient(135deg, #ffd23f 0 22px, #c8102e 22px 44px, #ffffff 44px 50px); }
+  .rule { @apply h-[3px] bg-yel; }
 }

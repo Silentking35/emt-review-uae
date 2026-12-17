@@ -88,7 +88,7 @@ export default function VideoForm({ video, questions, isAdmin, userId, back, pre
   return (
     <form onSubmit={onSubmit} className="grid gap-4">
       {error && <p role="alert" className="rounded-lg px-4 py-3 text-[15px] bg-badbg text-bad">{error}</p>}
-      {othersVideo && <p className="rounded-lg px-4 py-3 text-[15px] bg-yel/30">Super admin override: you are editing another instructor&apos;s video. The change is logged.</p>}
+      {othersVideo && <p className="rounded-lg px-4 py-3 text-[15px] bg-warnbg">Super admin override: you are editing another instructor&apos;s video. The change is logged.</p>}
       <label className="field">Title<input className="input" name="title" defaultValue={video?.title} required minLength={3} maxLength={150} /></label>
       <label className="field">What it explains (optional)<textarea className="input min-h-20" name="description" defaultValue={video?.description} maxLength={2000} /></label>
       <div className="flex flex-wrap gap-4">
@@ -106,8 +106,8 @@ export default function VideoForm({ video, questions, isAdmin, userId, back, pre
       </div>
       <fieldset className="grid gap-2"><legend className="text-sm text-mute mb-1">Video</legend>
         <div className="flex flex-wrap gap-4">
-          <label className="flex items-center gap-2"><input type="radio" checked={source === "upload"} onChange={() => setSource("upload")} className="size-5 accent-red" />Upload a file</label>
-          <label className="flex items-center gap-2"><input type="radio" checked={source === "link"} onChange={() => setSource("link")} className="size-5 accent-red" />YouTube or Vimeo link</label>
+          <label className="flex items-center gap-2"><input type="radio" checked={source === "upload"} onChange={() => setSource("upload")} className="size-5 accent-blue" />Upload a file</label>
+          <label className="flex items-center gap-2"><input type="radio" checked={source === "link"} onChange={() => setSource("link")} className="size-5 accent-blue" />YouTube or Vimeo link</label>
         </div>
         {source === "upload" ? (
           <>

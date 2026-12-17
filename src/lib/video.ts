@@ -52,4 +52,4 @@ export function embedUrl(raw: string | null | undefined): string | null {
 }
 
 export const fmtSize = (b: number | null) => (b == null ? "" : b > 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.ceil(b / 1024)} KB`);
-export const VIDEO_BADGE: Record<string, string> = { draft: "bg-line", pending: "bg-yel text-[#16171a]", published: "bg-okbg text-ok", rejected: "bg-badbg text-bad" };
+export const VIDEO_BADGE: Record<string, string> = { draft: "bg-line", pending: "bg-warnbg text-warn", published: "bg-okbg text-ok", rejected: "bg-badbg text-bad" };

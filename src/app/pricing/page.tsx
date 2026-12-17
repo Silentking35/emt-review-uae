@@ -24,9 +24,9 @@ export default async function Pricing({ searchParams }: PageProps<"/pricing">) {
       {user && !locked && !paymentsOpen && <Notice message="Online payment opens soon. Until then your free trial gives you full access, or contact us to arrange access." />}
       <div className="grid gap-4 sm:grid-cols-3">
         {PLANS.map((p, i) => (
-          <div key={p.key} className={`panel flex flex-col gap-3 ${i === 1 ? "border-red border-2" : ""}`}>
+          <div key={p.key} className={`panel flex flex-col gap-3 ${i === 1 ? "!border-blue border-2" : ""}`}>
             <h2 className="text-xl font-extrabold">{p.name}</h2>
-            <p><span className="text-4xl font-extrabold text-redd">{p.price}</span> <span className="text-mute">{p.per}</span></p>
+            <p><span className="text-4xl font-extrabold text-blued">{p.price}</span> <span className="text-mute">{p.per}</span></p>
             <div className="mt-auto">
               {user ? (
                 <form action={startCheckout}>

@@ -9,7 +9,7 @@ import RequestAccess from "./RequestAccess";
 
 export const metadata = { title: "Instructor" };
 
-const badge: Record<string, string> = { draft: "bg-line", pending: "bg-yel text-[#16171a]", published: "bg-okbg text-ok", rejected: "bg-badbg text-bad" };
+const badge: Record<string, string> = { draft: "bg-line", pending: "bg-warnbg text-warn", published: "bg-okbg text-ok", rejected: "bg-badbg text-bad" };
 
 export default async function Instructor({ searchParams }: PageProps<"/instructor">) {
   const sp = await searchParams;

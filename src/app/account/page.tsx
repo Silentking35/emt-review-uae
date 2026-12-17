@@ -59,7 +59,7 @@ export default async function Account({ searchParams }: PageProps<"/account">) {
           <form action={deleteAccount} className="grid gap-3 mt-3 max-w-md">
             <p className="text-[15px]">This permanently deletes your account, progress and quiz history. It can&apos;t be undone.{access?.source === "stripe" && hasAccess ? " Cancel your paid plan under Manage billing first." : ""}</p>
             <label className="field">Type DELETE to confirm<input className="input" name="confirm" autoComplete="off" required /></label>
-            <button className="btn justify-self-start">Delete my account</button>
+            <button className="btn-danger justify-self-start">Delete my account</button>
           </form>
         </details>
       </section>

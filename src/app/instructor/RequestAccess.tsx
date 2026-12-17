@@ -15,7 +15,7 @@ export default async function RequestAccess({ viewer, error, message }: { viewer
         <p className="mb-4">Instructors write practice questions and upload explanatory videos for students. Access is by approval: a super admin checks every request.</p>
         <Notice error={error} message={message} />
         {status === "pending" ? (
-          <p className="rounded-lg px-4 py-3 bg-yel/30 mb-4"><b>Request pending.</b> Sent {new Date(req!.updated_at).toLocaleDateString("en-GB")}. You will see the workspace here once it is approved.</p>
+          <p className="rounded-lg px-4 py-3 bg-warnbg mb-4"><b>Request pending.</b> Sent {new Date(req!.updated_at).toLocaleDateString("en-GB")}. You will see the workspace here once it is approved.</p>
         ) : status === "rejected" || status === "revoked" ? (
           <p className="rounded-lg px-4 py-3 bg-badbg text-bad mb-4"><b>{status === "rejected" ? "Your last request was not approved." : "Your instructor access was removed."}</b>{req?.review_note ? ` Note from the admin: ${req.review_note}` : ""} You can send a new request below.</p>
         ) : null}

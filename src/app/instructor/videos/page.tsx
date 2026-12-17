@@ -35,7 +35,7 @@ export default async function InstructorVideos({ searchParams }: PageProps<"/ins
         {editing?.locked ? (
           <p className="rounded-lg px-4 py-3 bg-badbg text-bad">A super admin locked this video, so it can&apos;t be edited.</p>
         ) : editing?.status === "published" && profile!.role !== "admin" ? (
-          <p className="rounded-lg px-4 py-3 bg-yel/30">This video is live. Ask a super admin to unpublish it if it needs changes.</p>
+          <p className="rounded-lg px-4 py-3 bg-warnbg">This video is live. Ask a super admin to unpublish it if it needs changes.</p>
         ) : (
           <VideoForm key={edit ?? "new"} video={editing} questions={questions ?? []} isAdmin={profile!.role === "admin"} userId={profile!.id} back="/instructor/videos" presetQuestion={question} />
         )}

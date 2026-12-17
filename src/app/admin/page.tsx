@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AdminExtraTabs } from "@/components/AdminSubnav";
 import { requireRole } from "@/lib/auth";
 import { TOPICS, type Question } from "@/lib/constants";
 import { grantAccess, revokeAccess, reviewQuestion, setRole, unpublish } from "./actions";
@@ -51,7 +52,7 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
         {stat(pending?.length, "waiting for review")}
         {stat(bankCount, `published questions · ${attemptCount ?? 0} quizzes taken`)}
       </div>
-      <nav className="flex flex-wrap gap-2 mb-5">{tabLink("users", "Users & access")}{tabLink("review", `Review queue (${pending?.length ?? 0})`)}{tabLink("bank", "Question bank")}</nav>
+      <nav className="flex flex-wrap gap-2 mb-5">{tabLink("users", "Users & access")}{tabLink("review", `Review queue (${pending?.length ?? 0})`)}{tabLink("bank", "Question bank")}<AdminExtraTabs /></nav>
 
       {tab !== "review" && (
         <form className="flex gap-2 mb-4 max-w-md"><input type="hidden" name="tab" value={tab} /><input className="input" name="q" defaultValue={search} placeholder={tab === "users" ? "Search name or email" : "Search questions"} /><button className="btn-ghost">Search</button></form>

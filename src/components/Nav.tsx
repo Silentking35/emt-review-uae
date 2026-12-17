@@ -13,6 +13,7 @@ export default async function Nav() {
           {user ? (
             <>
               <Link href="/study">Study</Link>
+              <Link href="/videos">Videos</Link>
               {(role === "instructor" || role === "admin") && <Link href="/instructor">Instructor</Link>}
               {role === "admin" && <Link href="/admin">Admin</Link>}
               <Link href="/account">Account</Link>

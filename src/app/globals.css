@@ -1,6 +1,10 @@
 @import "tailwindcss";
 
 /*
+  Academic style (PR 11): a serif for headings (Source Serif 4) over a clear humanist sans for reading
+  (Source Sans 3), squarer corners, calmer weights and a deep academic navy header with a fine gold rule.
+  Yellow is used as a muted gold.
+
   Colour system. Brand colours are blue, red, yellow and white, used with restraint:
   - Blue is the working colour: header, main buttons, links, selection. It reads as calm and steady.
   - Red is kept for wrong answers, warnings and deleting things, so it always means "stop and look".
@@ -18,13 +22,14 @@
   --line: #e0e4eb;
   --ink: #1a2232;
   --mute: #586274;
-  --head: #0b3d91;
+  --head: #0a2a5c;
   --blue: #0b3d91;
   --blueh: #0a3580;
   --blued: #0b3d91;
   --red: #c8102e;
   --redd: #a3142b;
-  --yel: #ffd23f;
+  --yel: #e2b740;
+  --gold: #b8892b;
   --ok: #0f7a43;
   --okbg: #e7f4ec;
   --bad: #b42335;
@@ -43,6 +48,7 @@
   --ink: #e3e7ee;
   --mute: #98a2b3;
   --head: #0d1a30;
+  --gold: #d6aa4a;
   --blue: #2f62c2;
   --blueh: #3a6fd2;
   --blued: #8fb4ff;
@@ -62,7 +68,7 @@
   :root:not([data-theme]) {
     color-scheme: dark;
     --bg: #0f141c; --card: #161d28; --soft: #1a2638; --line: #273246; --ink: #e3e7ee; --mute: #98a2b3;
-    --head: #0d1a30; --blue: #2f62c2; --blueh: #3a6fd2; --blued: #8fb4ff; --red: #d8404f; --redd: #ff8a96;
+    --head: #0d1a30; --gold: #d6aa4a; --blue: #2f62c2; --blueh: #3a6fd2; --blued: #8fb4ff; --red: #d8404f; --redd: #ff8a96;
     --ok: #52c48c; --okbg: #11281d; --bad: #f07a85; --badbg: #34161b; --warn: #f0c75a; --warnbg: #2e2612; --focus: #ffd23f;
   }
 }
@@ -86,7 +92,14 @@
   --color-blue: var(--blue);
   --color-red: var(--red);
   --color-yel: var(--yel);
-  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --color-gold: var(--gold);
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-serif: var(--font-display), Georgia, "Times New Roman", serif;
+  --font-weight-extrabold: 650;
+  --font-weight-black: 700;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.625rem;
 }
 
 html { -webkit-text-size-adjust: 100%; }
@@ -96,6 +109,9 @@ input, select, textarea { font-size: 16px; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .on-blue { --focus: #ffd23f; }
 a { text-underline-offset: 3px; }
+h1, h2, h3 { font-family: var(--font-serif); letter-spacing: -0.012em; text-wrap: balance; }
+h1 { font-weight: 600; }
+p { text-wrap: pretty; }
 
 /* Theme switch icon: show the moon in light mode, the sun in dark mode. */
 .theme-sun { display: none; }
@@ -113,5 +129,8 @@ a { text-underline-offset: 3px; }
   .input { @apply w-full min-h-11 px-3 py-2 rounded-lg border border-line bg-card text-ink text-base; }
   .panel { @apply bg-card border border-line rounded-2xl p-5 sm:p-7; }
   .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
-  .rule { @apply h-[3px] bg-yel; }
+  .rule { @apply h-[2px] bg-gold; }
+  /* Small capitals label above a heading, as in a journal or prospectus. */
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.14em] text-gold mb-1.5; }
+  .serif { font-family: var(--font-serif); }
 }

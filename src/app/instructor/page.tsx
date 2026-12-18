@@ -37,7 +37,7 @@ export default async function Instructor({ searchParams }: PageProps<"/instructo
   return (
     <div className="wrap py-8 grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-start">
       <section className="panel">
-        <h1 className="text-3xl font-extrabold mb-1">{suggest ? "Suggest an edit" : edit ? "Edit question" : "Write a question"}</h1>
+        <h1 className="text-3xl mb-1">{suggest ? "Suggest an edit" : edit ? "Edit question" : "Write a question"}</h1>
         <p className="text-mute mb-4">{profile!.role === "admin" ? "As admin you can publish directly." : "An admin reviews every question before students see it."}</p>
         <Notice error={typeof sp.error === "string" ? sp.error : undefined} message={typeof sp.message === "string" ? sp.message : undefined} />
         <QuestionForm key={edit ?? suggest ?? "new"} q={editing} replaces={suggest} isAdmin={profile!.role === "admin"} back="/instructor" />
@@ -45,7 +45,7 @@ export default async function Instructor({ searchParams }: PageProps<"/instructo
       </section>
       <section className="grid gap-6">
         <div>
-          <h2 className="text-2xl font-extrabold mb-3">Your questions</h2>
+          <h2 className="text-2xl mb-3">Your questions</h2>
           {!mine?.length ? <p className="text-mute">Nothing yet.</p> : (
             <ul className="grid gap-2">{(mine as Question[]).map((q) => (
               <li key={q.id} className="border border-line rounded-xl p-3">
@@ -62,7 +62,7 @@ export default async function Instructor({ searchParams }: PageProps<"/instructo
           )}
         </div>
         <div>
-          <h2 className="text-2xl font-extrabold mb-1">Questions students miss most</h2>
+          <h2 className="text-2xl mb-1">Questions students miss most</h2>
           <p className="text-sm text-mute mb-3">From recent quiz attempts (5+ answers each). Suggest a clearer explanation where it helps.</p>
           {!hard.length ? <p className="text-mute">Not enough attempts yet.</p> : (
             <ul className="grid gap-2">{hard.map(([id, [ok, n]]) => qById[id] && (

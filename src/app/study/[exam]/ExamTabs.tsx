@@ -19,7 +19,7 @@ export default function ExamTabs({ slug }: { slug: string }) {
   const path = usePathname();
   const base = `/study/${slug}`;
   const tabs = [
-    { href: base, label: "Home", icon: I.home },
+    { href: base, label: "Overview", icon: I.home },
     { href: `${base}/mock`, label: "Mock exam", icon: I.mock },
     { href: `${base}/practice`, label: "Practice", icon: I.practice },
     { href: `${base}/progress`, label: "Progress", icon: I.progress },

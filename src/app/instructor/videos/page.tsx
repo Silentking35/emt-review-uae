@@ -29,7 +29,7 @@ export default async function InstructorVideos({ searchParams }: PageProps<"/ins
   return (
     <div className="wrap py-8 grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] items-start">
       <section className="panel">
-        <h1 className="text-3xl font-extrabold mb-1">{editing ? "Edit video" : "Add an explanatory video"}</h1>
+        <h1 className="text-3xl mb-1">{editing ? "Edit video" : "Add an explanatory video"}</h1>
         <p className="text-mute mb-4">Short videos that explain a topic or walk through one question. Students see them after review.</p>
         <Notice error={typeof sp.error === "string" ? sp.error : undefined} message={typeof sp.message === "string" ? sp.message : undefined} />
         {editing?.locked ? (
@@ -42,7 +42,7 @@ export default async function InstructorVideos({ searchParams }: PageProps<"/ins
         {edit && <Link href="/instructor/videos" className="inline-block mt-4 text-blued underline">Add a new video instead</Link>}
       </section>
       <section>
-        <h2 className="text-2xl font-extrabold mb-3">Your videos</h2>
+        <h2 className="text-2xl mb-3">Your videos</h2>
         {!videos.length ? <p className="text-mute">Nothing yet.</p> : (
           <ul className="grid gap-4">{videos.map((v) => (
             <li key={v.id} className="border border-line rounded-xl p-3 grid gap-2">

@@ -138,6 +138,22 @@ export function buildDataPdf(data: MyData, password: string): Promise<Buffer> {
     data.videos_added.forEach((v, i) => { ensure(30); text(`${i + 1}. ${v.title}`); text(`${topicName(v.topic)} · ${v.status} · ${when(v.created_at)}`, { size: 9, color: MUTE }); doc.moveDown(0.3); });
   }
 
+  heading(`Activity log (${data.activity_log.length}${data.activity_log.length >= 1000 ? ", latest" : ""})`);
+  if (!data.activity_log.length) text("No activity recorded yet.", { color: MUTE });
+  else {
+    text("Records of your sign-ins, assessments and account requests, newest first. They are kept for 12 months for security and academic integrity, then deleted.", { size: 9, color: MUTE });
+    doc.moveDown(0.3);
+    for (const a of data.activity_log.slice(0, 300)) {
+      ensure(16);
+      const y = doc.y;
+      text(when(a.created_at, true), { x: 50, y, size: 9.5, width: 140, color: MUTE });
+      text([a.action.charAt(0).toUpperCase() + a.action.slice(1), a.detail].filter(Boolean).join(" · "), { x: 195, y, size: 9.5, width: W - 145 });
+      doc.y = Math.max(doc.y, y + 15);
+    }
+    doc.x = 50;
+    if (data.activity_log.length > 300) text("Older records are in the machine-readable (JSON) copy.", { size: 9, color: MUTE });
+  }
+
   heading("What we don't hold");
   text("Card numbers and bank details go directly to our payment provider, Stripe, and never reach us. Your password is stored only as a one-way hash, so we can't see it. If you used the free trial, we keep a one-way code made from your email (not the email itself) for 2 years so the trial stays one per person.");
 

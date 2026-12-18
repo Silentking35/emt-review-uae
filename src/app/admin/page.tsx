@@ -45,12 +45,13 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
 
   return (
     <div className="wrap py-8">
-      <h1 className="text-4xl font-extrabold mb-5">Admin</h1>
+      <p className="eyebrow">Super admin</p>
+      <h1 className="text-4xl mb-5">Administration</h1>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
         {stat(users?.length, "accounts")}
         {stat(((users ?? []) as Row[]).filter((u) => active(subBy[u.id]) && subBy[u.id]?.source !== "trial").length, `active subscribers · ${((users ?? []) as Row[]).filter((u) => active(subBy[u.id]) && subBy[u.id]?.source === "trial").length} on free trial`)}
         {stat(pending?.length, "waiting for review")}
-        {stat(bankCount, `published questions · ${attemptCount ?? 0} quizzes taken`)}
+        {stat(bankCount, `published questions · ${attemptCount ?? 0} assessments completed`)}
       </div>
       <nav className="flex flex-wrap gap-2 mb-5">{tabLink("users", "Users & access")}{tabLink("review", `Review queue (${pending?.length ?? 0})`)}{tabLink("bank", "Question bank")}<AdminExtraTabs /></nav>
 

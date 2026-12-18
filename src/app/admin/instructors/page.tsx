@@ -24,10 +24,10 @@ export default async function AdminInstructors() {
 
   return (
     <div className="wrap py-8">
-      <h1 className="text-4xl font-extrabold mb-5">Instructors</h1>
+      <h1 className="text-4xl mb-5">Instructors</h1>
       <AdminSubnav active="instructors" />
 
-      <h2 className="text-2xl font-extrabold mb-3">Access requests ({pending.length})</h2>
+      <h2 className="text-2xl mb-3">Access requests ({pending.length})</h2>
       {!pending.length ? <p className="text-mute mb-8">No one is waiting.</p> : (
         <div className="grid gap-4 mb-8">{pending.map((r) => (
           <div key={r.user_id} className="panel">
@@ -43,7 +43,7 @@ export default async function AdminInstructors() {
           </div>))}</div>
       )}
 
-      <h2 className="text-2xl font-extrabold mb-3">Current instructors and super admins</h2>
+      <h2 className="text-2xl mb-3">Current instructors and super admins</h2>
       <div className="grid gap-2 mb-8">{(staff ?? []).map((p) => (
         <div key={p.id} className="border border-line rounded-xl p-3 flex flex-wrap gap-3 justify-between items-center">
           <div><b>{p.full_name || "No name"}</b> <span className="text-sm text-mute break-all">{p.email}</span>
@@ -60,7 +60,7 @@ export default async function AdminInstructors() {
 
       {!!past.length && (
         <>
-          <h2 className="text-xl font-extrabold mb-2">Earlier decisions</h2>
+          <h2 className="text-xl mb-2">Earlier decisions</h2>
           <ul className="grid gap-1 text-sm">{past.map((r) => (
             <li key={r.user_id} className="border-b border-line pb-1">{who[r.user_id]?.email ?? r.user_id} · <b>{r.status}</b> · {new Date(r.updated_at).toLocaleDateString("en-GB")}{r.review_note ? ` · ${r.review_note}` : ""}</li>))}</ul>
         </>

@@ -23,7 +23,7 @@ export default async function Signup({ searchParams }: PageProps<"/signup">) {
         </label>
         <button className="btn">Create account</button>
       </form>
-      <p className="mt-5 text-[15px]">Already have an account? <Link className="text-blued underline" href="/login">Log in</Link></p>
+      <p className="mt-5 text-[15px]">Already have an account? <Link className="text-blued underline" href="/login">Sign in</Link></p>
     </AuthCard>
   );
 }

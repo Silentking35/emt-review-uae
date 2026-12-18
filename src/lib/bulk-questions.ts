@@ -85,11 +85,12 @@ export function parseAnswer(v: string, options: string[]): number {
   return hit;
 }
 
-// Small CSV reader: quoted fields, "" escapes, commas or semicolons, new lines inside quotes.
+// Small CSV reader: quoted fields, "" escapes, tabs, commas or semicolons, new lines inside quotes.
 export function parseCsv(text: string): string[][] {
   text = text.replace(/^\ufeff/, "");
   const firstLine = text.slice(0, text.search(/\r?\n|$/));
-  const sep = (firstLine.match(/;/g)?.length ?? 0) > (firstLine.match(/,/g)?.length ?? 0) ? ";" : (firstLine.includes("\t") && !firstLine.includes(",") ? "\t" : ",");
+  // Tabs win (rows pasted from Excel or Google Sheets), then whichever of ; or , the header uses more.
+  const sep = firstLine.includes("\t") ? "\t" : (firstLine.match(/;/g)?.length ?? 0) > (firstLine.match(/,/g)?.length ?? 0) ? ";" : ",";
   const rows: string[][] = [];
   let row: string[] = [], field = "", quoted = false;
   for (let i = 0; i < text.length; i++) {
@@ -110,6 +111,8 @@ export function parseCsv(text: string): string[][] {
 }
 
 // Finds the header row (within the first 5 rows) and maps each field to a column.
+// No header but 7+ columns (e.g. rows pasted from a spreadsheet): the template's column order is assumed.
+const FIELDS: Field[] = ["question", "a", "b", "c", "d", "correct", "explanation", "topic", "exams"];
 function mapHeader(rows: unknown[][]): { at: number; cols: Partial<Record<Field, number>> } | null {
   for (let r = 0; r < Math.min(rows.length, 5); r++) {
     const cells = rows[r].map((c) => key(clean(c)));
@@ -120,33 +123,52 @@ function mapHeader(rows: unknown[][]): { at: number; cols: Partial<Record<Field,
     });
     if (cols.question !== undefined && cols.a !== undefined) return { at: r, cols };
   }
+  const first = rows.find((r) => r.some((c) => clean(c)));
+  if (first && first.length >= 7) return { at: -1, cols: Object.fromEntries(FIELDS.map((f, i) => [f, i])) };
   return null;
 }
 
-export type ParseResult = { rows: BulkRow[]; fileError?: string };
+// One question's cells in template column order (see COLUMNS), with its row number in the file.
+export type RawRow = { line: number; cells: string[] };
 
-// rows: the sheet as a grid of cells, header included. existing: fingerprints of questions already in the bank.
-export function buildRows(grid: unknown[][], defaults: Defaults, existing: Set<string> = new Set()): ParseResult {
+// Pulls the question rows out of a sheet, whatever its column order, into template column order.
+export function extractRows(grid: unknown[][]): { rows: RawRow[]; fileError?: string } {
   const header = mapHeader(grid);
   if (!header) return { rows: [], fileError: `Couldn't find the header row. The first row should have the column names from the template: ${COLUMNS.join(", ")}.` };
   const missing = (["question", "a", "b", "c", "d", "correct", "explanation"] as Field[]).filter((f) => header.cols[f] === undefined);
   if (missing.length) {
-    const names: Record<Field, string> = { question: "Question", a: "Option A", b: "Option B", c: "Option C", d: "Option D", correct: "Correct answer", explanation: "Explanation", topic: "Topic", exams: "Exams" };
-    return { rows: [], fileError: `Missing column${missing.length > 1 ? "s" : ""}: ${missing.map((m) => names[m]).join(", ")}. Download the template to see the layout.` };
+    return { rows: [], fileError: `Missing column${missing.length > 1 ? "s" : ""}: ${missing.map((m) => COLUMNS[FIELDS.indexOf(m)]).join(", ")}. Download the template to see the layout.` };
   }
-  const get = (cells: unknown[], f: Field) => (header.cols[f] === undefined ? "" : clean(cells[header.cols[f]!]));
-
-  const rows: BulkRow[] = [];
-  const seen = new Map<string, number>();
+  const rows: RawRow[] = [];
   for (let r = header.at + 1; r < grid.length; r++) {
     const cells = grid[r] ?? [];
     if (cells.every((c) => !clean(c))) continue; // blank line
-    const question = get(cells, "question");
-    const options = (["a", "b", "c", "d"] as Field[]).map((f) => get(cells, f));
-    const correctRaw = get(cells, "correct");
-    const explanation = get(cells, "explanation");
-    const topicRaw = get(cells, "topic");
-    const examsRaw = get(cells, "exams");
+    rows.push({ line: r + 1, cells: FIELDS.map((f) => (header.cols[f] === undefined ? "" : clean(cells[header.cols[f]!]))) });
+  }
+  if (!rows.length) return { rows, fileError: "There are no questions to check." };
+  if (rows.length > MAX_ROWS) return { rows: [], fileError: `There are ${rows.length} questions. Upload at most ${MAX_ROWS} at a time; split them into smaller files.` };
+  return { rows };
+}
+
+// Back to a sheet with the template header, e.g. to send edited rows to the server or download them.
+export const toGrid = (rows: RawRow[]): string[][] => [[...COLUMNS], ...rows.map((r) => r.cells)];
+
+export type ParseResult = { rows: BulkRow[]; fileError?: string };
+
+// grid: the sheet as a grid of cells, header included. existing: fingerprints of questions already in the bank.
+export function buildRows(grid: unknown[][], defaults: Defaults, existing: Set<string> = new Set()): ParseResult {
+  const extracted = extractRows(grid);
+  if (extracted.fileError) return { rows: [], fileError: extracted.fileError };
+  return checkRows(extracted.rows, defaults, existing);
+}
+
+// Checks every row and gives the reasons a row can't be saved.
+export function checkRows(raw: RawRow[], defaults: Defaults, existing: Set<string> = new Set()): ParseResult {
+  const rows: BulkRow[] = [];
+  const seen = new Map<string, number>();
+  for (const { line, cells } of raw) {
+    const [question, a, b, c, d, correctRaw, explanation, topicRaw, examsRaw] = cells.map(clean);
+    const options = [a, b, c, d];
     const errors: string[] = [];
     const warnings: string[] = [];
 
@@ -183,15 +205,15 @@ export function buildRows(grid: unknown[][], defaults: Defaults, existing: Set<s
     const fp = fingerprint(question);
     if (question.length >= LIMITS.questionMin) {
       if (seen.has(fp)) errors.push(`Same question as row ${seen.get(fp)}.`);
-      else seen.set(fp, r + 1);
+      else seen.set(fp, line);
       if (existing.has(fp)) errors.push("This question is already in the question bank.");
     }
     if (!topicRaw && topic) warnings.push("Default topic used.");
     if (!examsRaw && exams.length) warnings.push("Default exams used.");
 
-    rows.push({ line: r + 1, question, options, answer, explanation, topic, exams, errors, warnings });
+    rows.push({ line, question, options, answer, explanation, topic, exams, errors, warnings });
   }
-  if (!rows.length) return { rows, fileError: "The file has no questions under the header row." };
-  if (rows.length > MAX_ROWS) return { rows: [], fileError: `The file has ${rows.length} questions. Upload at most ${MAX_ROWS} at a time; split it into smaller files.` };
+  if (!rows.length) return { rows, fileError: "There are no questions to check." };
+  if (rows.length > MAX_ROWS) return { rows: [], fileError: `There are ${rows.length} questions. Upload at most ${MAX_ROWS} at a time; split them into smaller files.` };
   return { rows };
 }

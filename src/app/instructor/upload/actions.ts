@@ -1,10 +1,9 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth";
-import { logAdmin } from "@/lib/audit";
+import { logActivity } from "@/lib/activity";
 import { buildRows, fingerprint, MAX_ROWS } from "@/lib/bulk-questions";
 import { EXAM_KEYS, TOPIC_KEYS, type ExamKey, type TopicKey } from "@/lib/constants";
-import { createAdminClient } from "@/lib/supabase/admin";
 
 export type BulkSaveResult = { ok: true; saved: number; skipped: number; status: string } | { ok: false; error: string };
 
@@ -41,16 +40,13 @@ export async function saveBulkQuestions(input: {
   })));
   if (error) return { ok: false, error: `Nothing was saved: ${error.message}` };
 
-  // Activity log. Instructors can't write the log themselves, so the server writes it with the service key.
-  try {
-    const exams = EXAM_KEYS.filter((e) => good.some((r) => r.exams.includes(e))).join("/");
-    const fileName = String(input.fileName || "file").replace(/[^\w .()-]+/g, "_").slice(0, 80);
-    await logAdmin(createAdminClient(), profile!.id, "bulk upload", "questions", `${good.length} questions`,
-      `${good.length} saved as ${status}, ${rows.length - good.length} skipped, exams ${exams}, from ${fileName}`);
-  } catch { /* logging is best effort */ }
+  // Activity log (written with the service key after the response).
+  const exams = EXAM_KEYS.filter((e) => good.some((r) => r.exams.includes(e))).join("/");
+  const fileName = String(input.fileName || "file").replace(/[^\w .()-]+/g, "_").slice(0, 80);
+  logActivity({ actorId: profile!.id, actorRole: profile!.role, category: "content", action: "bulk uploaded questions", targetType: "questions",
+    detail: `${good.length} rows saved as ${status}, ${rows.length - good.length} skipped, exams ${exams}, from ${fileName}` });
 
   revalidatePath("/instructor");
   revalidatePath("/admin");
-  revalidatePath("/admin/log");
   return { ok: true, saved: good.length, skipped: rows.length - good.length, status };
 }

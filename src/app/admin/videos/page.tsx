@@ -9,6 +9,7 @@ import { VIDEO_BADGE, VIDEO_COLUMNS, fmtSize, type Video } from "@/lib/video";
 import { toPlayable } from "@/lib/videos-server";
 import { deleteVideo } from "@/app/instructor/video-actions";
 import { reviewVideo } from "../override-actions";
+import SubmitButton from "@/components/SubmitButton";
 
 export const metadata = { title: "Videos" };
 
@@ -66,14 +67,14 @@ export default async function AdminVideos({ searchParams }: PageProps<"/admin/vi
             <form action={reviewVideo} className="flex flex-wrap gap-2 items-center">
               <input type="hidden" name="id" value={v.id} />
               {v.status !== "published" && <input className="input !w-auto flex-1 !min-h-9" name="note" placeholder="Note to instructor (for rejections)" maxLength={500} />}
-              {v.status !== "published" && <button className="btn !px-3 !min-h-9" name="decision" value="approve">Publish</button>}
-              {v.status === "pending" && <button className="btn-ghost !px-3 !min-h-9" name="decision" value="reject">Reject</button>}
-              {v.status === "published" && <button className="btn-ghost !px-3 !min-h-9" name="decision" value="unpublish">Unpublish</button>}
+              {v.status !== "published" && <SubmitButton className="btn !px-3 !min-h-9" name="decision" value="approve" pendingText="Publishing">Publish</SubmitButton>}
+              {v.status === "pending" && <SubmitButton className="btn-ghost !px-3 !min-h-9" name="decision" value="reject" pendingText="Rejecting">Reject</SubmitButton>}
+              {v.status === "published" && <SubmitButton className="btn-ghost !px-3 !min-h-9" name="decision" value="unpublish" pendingText="Unpublishing">Unpublish</SubmitButton>}
               <button className="btn-ghost !px-3 !min-h-9" name="decision" value={v.locked ? "unlock" : "lock"} title="A locked video can't be edited or deleted by its instructor">{v.locked ? "Unlock" : "Lock"}</button>
             </form>
             <div className="flex gap-4 text-sm">
               <Link className="text-blued underline" href={`/admin/videos?status=${filter}&edit=${v.id}`}>Edit or replace file</Link>
-              <form action={deleteVideo}><input type="hidden" name="id" value={v.id} /><input type="hidden" name="back" value="/admin/videos" /><button className="text-bad underline cursor-pointer">Delete</button></form>
+              <form action={deleteVideo}><input type="hidden" name="id" value={v.id} /><input type="hidden" name="back" value="/admin/videos" /><SubmitButton className="text-bad underline cursor-pointer" pendingText="Deleting">Delete</SubmitButton></form>
             </div>
           </div>))}</div>
       )}

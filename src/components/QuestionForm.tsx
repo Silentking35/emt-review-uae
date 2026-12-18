@@ -1,5 +1,6 @@
 import { EXAM_KEYS, TOPICS, TOPIC_KEYS, type Question } from "@/lib/constants";
 import { saveQuestion } from "@/app/instructor/actions";
+import SubmitButton from "@/components/SubmitButton";
 
 export default function QuestionForm({ q, replaces, isAdmin, back }: { q?: Partial<Question>; replaces?: string; isAdmin: boolean; back: string }) {
   return (
@@ -32,9 +33,9 @@ export default function QuestionForm({ q, replaces, isAdmin, back }: { q?: Parti
       </fieldset>
       <label className="field">Explanation<textarea className="input min-h-24" name="explanation" defaultValue={q?.explanation} required maxLength={2000} /></label>
       <div className="flex flex-wrap gap-3">
-        {isAdmin && <button className="btn" name="intent" value="publish">Publish</button>}
-        <button className={isAdmin ? "btn-ghost" : "btn"} name="intent" value="submit">Submit for review</button>
-        <button className="btn-ghost" name="intent" value="draft">Save draft</button>
+        {isAdmin && <SubmitButton className="btn" name="intent" value="publish" pendingText="Publishing">Publish</SubmitButton>}
+        <SubmitButton className={isAdmin ? "btn-ghost" : "btn"} name="intent" value="submit" pendingText="Submitting">Submit for review</SubmitButton>
+        <SubmitButton className="btn-ghost" name="intent" value="draft" pendingText="Saving">Save draft</SubmitButton>
       </div>
     </form>
   );

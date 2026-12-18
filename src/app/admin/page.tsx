@@ -3,6 +3,7 @@ import { AdminExtraTabs } from "@/components/AdminSubnav";
 import { requireRole } from "@/lib/auth";
 import { TOPICS, type Question } from "@/lib/constants";
 import { grantAccess, revokeAccess, reviewQuestion, setRole, unpublish } from "./actions";
+import SubmitButton from "@/components/SubmitButton";
 
 export const metadata = { title: "Admin" };
 
@@ -78,17 +79,17 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
                     <select name="role" defaultValue={u.role} className="input !w-auto" disabled={u.id === profile!.id} aria-label="Role">
                       <option value="student">Student</option><option value="instructor">Instructor</option><option value="admin">Super admin</option>
                     </select>
-                    {u.id !== profile!.id && <button className="btn-ghost !px-3">Set</button>}
+                    {u.id !== profile!.id && <SubmitButton className="btn-ghost !px-3">Set</SubmitButton>}
                   </form>
                   {u.role === "student" && !(s?.source === "stripe" && active(s)) && (
                     <form action={grantAccess} className="flex gap-2">
                       <input type="hidden" name="id" value={u.id} />
                       <select name="months" className="input !w-auto" aria-label="Months of access" defaultValue="1"><option value="1">1 mo</option><option value="3">3 mo</option><option value="12">12 mo</option></select>
-                      <button className="btn !px-3">Grant</button>
+                      <SubmitButton className="btn !px-3" pendingText="Granting">Grant</SubmitButton>
                     </form>
                   )}
                   {(s?.source === "manual" || s?.source === "trial") && active(s) && (
-                    <form action={revokeAccess}><input type="hidden" name="id" value={u.id} /><button className="text-bad underline text-sm cursor-pointer">Revoke</button></form>
+                    <form action={revokeAccess}><input type="hidden" name="id" value={u.id} /><SubmitButton className="text-bad underline text-sm cursor-pointer">Revoke</SubmitButton></form>
                   )}
                 </div>
               </div>
@@ -114,8 +115,8 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
                   <form action={reviewQuestion} className="flex flex-wrap gap-2 items-center">
                     <input type="hidden" name="id" value={q.id} />
                     <input className="input !w-auto flex-1" name="note" placeholder="Note to instructor (for rejections)" />
-                    <button className="btn" name="decision" value="approve">{orig ? "Apply edit" : "Approve"}</button>
-                    <button className="btn-ghost" name="decision" value="reject">Reject</button>
+                    <SubmitButton className="btn" name="decision" value="approve">{orig ? "Apply edit" : "Approve"}</SubmitButton>
+                    <SubmitButton className="btn-ghost" name="decision" value="reject" pendingText="Rejecting">Reject</SubmitButton>
                   </form>
                 </div>
               );
@@ -134,10 +135,10 @@ export default async function Admin({ searchParams }: PageProps<"/admin">) {
                 {q.status === "published" ? (
                   <>
                     <Link className="text-blued underline" href={`/instructor?suggest=${q.id}`}>Edit</Link>
-                    <form action={unpublish}><input type="hidden" name="id" value={q.id} /><button className="text-mute underline cursor-pointer">Unpublish</button></form>
+                    <form action={unpublish}><input type="hidden" name="id" value={q.id} /><SubmitButton className="text-mute underline cursor-pointer" pendingText="Unpublishing">Unpublish</SubmitButton></form>
                   </>
                 ) : (
-                  <form action={reviewQuestion}><input type="hidden" name="id" value={q.id} /><button className="text-blued underline cursor-pointer" name="decision" value="approve">Publish</button></form>
+                  <form action={reviewQuestion}><input type="hidden" name="id" value={q.id} /><SubmitButton className="text-blued underline cursor-pointer" name="decision" value="approve" pendingText="Publishing">Publish</SubmitButton></form>
                 )}
               </div>
             </div>

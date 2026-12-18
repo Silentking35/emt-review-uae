@@ -7,6 +7,7 @@ import { TOPICS } from "@/lib/constants";
 import { VIDEO_BADGE, VIDEO_COLUMNS, fmtSize, type Video } from "@/lib/video";
 import { toPlayable } from "@/lib/videos-server";
 import { deleteVideo } from "../video-actions";
+import SubmitButton from "@/components/SubmitButton";
 
 export const metadata = { title: "Instructor videos" };
 
@@ -55,7 +56,7 @@ export default async function InstructorVideos({ searchParams }: PageProps<"/ins
               {v.status !== "published" && !v.locked && (
                 <div className="flex gap-4 text-sm">
                   <Link className="text-blued underline" href={`/instructor/videos?edit=${v.id}`}>Edit</Link>
-                  {v.status !== "pending" && <form action={deleteVideo}><input type="hidden" name="id" value={v.id} /><button className="text-mute underline cursor-pointer">Delete</button></form>}
+                  {v.status !== "pending" && <form action={deleteVideo}><input type="hidden" name="id" value={v.id} /><SubmitButton className="text-mute underline cursor-pointer" pendingText="Deleting">Delete</SubmitButton></form>}
                 </div>
               )}
             </li>))}</ul>

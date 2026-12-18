@@ -2,6 +2,8 @@ import Link from "next/link";
 import AuthCard from "@/components/AuthCard";
 import Notice from "@/components/Notice";
 import { signIn } from "../actions";
+import SubmitButton from "@/components/SubmitButton";
+import PasswordInput from "@/components/PasswordInput";
 
 export const metadata = { title: "Sign in" };
 
@@ -14,8 +16,8 @@ export default async function Login({ searchParams }: PageProps<"/login">) {
       <form action={signIn} className="grid gap-4">
         <input type="hidden" name="next" value={s("next") || "/study"} />
         <label className="field">Email<input className="input" name="email" type="email" autoComplete="email" required /></label>
-        <label className="field">Password<input className="input" name="password" type="password" autoComplete="current-password" required /></label>
-        <button className="btn">Sign in</button>
+        <label className="field">Password<PasswordInput name="password" autoComplete="current-password" required /></label>
+        <SubmitButton className="btn" pendingText="Signing in">Sign in</SubmitButton>
       </form>
       <p className="mt-5 text-[15px] flex flex-wrap justify-between gap-2">
         <Link className="text-blued underline" href="/forgot">Forgot password?</Link>

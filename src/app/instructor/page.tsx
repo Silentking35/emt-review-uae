@@ -6,6 +6,7 @@ import { getViewer } from "@/lib/auth";
 import { TOPICS, type Question } from "@/lib/constants";
 import { deleteQuestion } from "./actions";
 import RequestAccess from "./RequestAccess";
+import SubmitButton from "@/components/SubmitButton";
 
 export const metadata = { title: "Instructor" };
 
@@ -55,7 +56,7 @@ export default async function Instructor({ searchParams }: PageProps<"/instructo
                 {q.status !== "published" && (
                   <div className="flex gap-4 mt-2 text-sm">
                     <Link className="text-blued underline" href={`/instructor?edit=${q.id}`}>Edit</Link>
-                    {q.status !== "pending" && <form action={deleteQuestion}><input type="hidden" name="id" value={q.id} /><button className="text-mute underline cursor-pointer">Delete</button></form>}
+                    {q.status !== "pending" && <form action={deleteQuestion}><input type="hidden" name="id" value={q.id} /><SubmitButton className="text-mute underline cursor-pointer" pendingText="Deleting">Delete</SubmitButton></form>}
                   </div>
                 )}
               </li>))}</ul>

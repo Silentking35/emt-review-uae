@@ -4,6 +4,7 @@ import { getViewer } from "@/lib/auth";
 import { PLANS, TRIAL_DAYS } from "@/lib/constants";
 import { formatUaeTime } from "@/lib/trial";
 import { startCheckout } from "../billing-actions";
+import SubmitButton from "@/components/SubmitButton";
 
 export const metadata = { title: "Pricing", description: "Plans for DOH, DCAS and MOH EMT exam practice. Every new account gets a 3-day free trial, no card needed.", alternates: { canonical: "/pricing" } };
 
@@ -32,7 +33,7 @@ export default async function Pricing({ searchParams }: PageProps<"/pricing">) {
               {user ? (
                 <form action={startCheckout}>
                   <input type="hidden" name="plan" value={p.key} />
-                  <button className="btn w-full" disabled={locked || !paymentsOpen}>{paymentsOpen ? "Subscribe" : "Opens soon"}</button>
+                  <SubmitButton className="btn w-full" disabled={locked || !paymentsOpen}>{paymentsOpen ? "Subscribe" : "Opens soon"}</SubmitButton>
                 </form>
               ) : (
                 <Link href="/signup" className="btn w-full">Start free trial</Link>

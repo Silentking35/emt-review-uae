@@ -1,6 +1,7 @@
 import Notice from "@/components/Notice";
 import type { getViewer } from "@/lib/auth";
 import { requestInstructorAccess } from "./video-actions";
+import SubmitButton from "@/components/SubmitButton";
 
 type Viewer = Awaited<ReturnType<typeof getViewer>>;
 
@@ -25,7 +26,7 @@ export default async function RequestAccess({ viewer, error, message }: { viewer
               <textarea className="input min-h-28" name="credentials" required minLength={10} maxLength={1000} defaultValue={req?.credentials ?? ""}
                 placeholder="For example: Paramedic, DCAS licence, 8 years on the road, CPR instructor." />
             </label>
-            <button className="btn justify-self-start">Request instructor access</button>
+            <SubmitButton className="btn justify-self-start" pendingText="Sending request">Request instructor access</SubmitButton>
           </form>
         )}
       </div>

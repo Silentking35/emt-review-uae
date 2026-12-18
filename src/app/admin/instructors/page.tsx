@@ -1,6 +1,7 @@
 import AdminSubnav from "@/components/AdminSubnav";
 import { requireRole } from "@/lib/auth";
 import { decideInstructorRequest, revokeInstructor } from "../override-actions";
+import SubmitButton from "@/components/SubmitButton";
 
 export const metadata = { title: "Instructors" };
 
@@ -37,8 +38,8 @@ export default async function AdminInstructors() {
             <form action={decideInstructorRequest} className="flex flex-wrap gap-2 items-center">
               <input type="hidden" name="id" value={r.user_id} />
               <input className="input !w-auto flex-1" name="note" placeholder="Note to the applicant (optional)" maxLength={500} />
-              <button className="btn" name="decision" value="approve">Approve</button>
-              <button className="btn-ghost" name="decision" value="reject">Reject</button>
+              <SubmitButton className="btn" name="decision" value="approve" pendingText="Approving">Approve</SubmitButton>
+              <SubmitButton className="btn-ghost" name="decision" value="reject" pendingText="Rejecting">Reject</SubmitButton>
             </form>
           </div>))}</div>
       )}
@@ -52,7 +53,7 @@ export default async function AdminInstructors() {
             <form action={revokeInstructor} className="flex gap-2 items-center">
               <input type="hidden" name="id" value={p.id} />
               <input className="input !w-auto" name="note" placeholder="Reason (optional)" maxLength={500} />
-              <button className="btn-ghost !px-3">Remove access</button>
+              <SubmitButton className="btn-ghost !px-3" pendingText="Removing">Remove access</SubmitButton>
             </form>
           )}
         </div>))}</div>

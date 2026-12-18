@@ -6,6 +6,8 @@ import { ACTIVITY_RETENTION_MONTHS } from "@/lib/activity";
 import { uaeTime } from "@/lib/activity-query";
 import { openBillingPortal } from "../billing-actions";
 import { deleteAccount, updateName } from "./actions";
+import SubmitButton from "@/components/SubmitButton";
+import PasswordInput from "@/components/PasswordInput";
 
 export const metadata = { title: "Account" };
 
@@ -24,7 +26,7 @@ export default async function Account({ searchParams }: PageProps<"/account">) {
         <p className="text-mute mb-4">{profile?.email} · {profile?.role}</p>
         <form action={updateName} className="grid gap-3">
           <label className="field">Full name<input className="input" name="full_name" defaultValue={profile?.full_name} maxLength={120} /></label>
-          <button className="btn-ghost justify-self-start">Save name</button>
+          <SubmitButton className="btn-ghost justify-self-start" pendingText="Saving">Save name</SubmitButton>
         </form>
       </section>
       <section className="panel">
@@ -45,7 +47,7 @@ export default async function Account({ searchParams }: PageProps<"/account">) {
           <p className="mb-4">{access?.source === "trial" ? "Your free trial has ended. " : ""}No active subscription. <Link href="/pricing" className="text-blued underline">See plans</Link></p>
         )}
         {access?.source === "stripe" && (
-          <form action={openBillingPortal}><button className="btn">Manage billing</button></form>
+          <form action={openBillingPortal}><SubmitButton className="btn" pendingText="Opening">Manage billing</SubmitButton></form>
         )}
       </section>
       <section className="panel lg:col-span-2">
@@ -68,9 +70,9 @@ export default async function Account({ searchParams }: PageProps<"/account">) {
         <form action="/account/export/pdf" method="post" className="grid gap-3 max-w-md mb-3">
           <h3 className="">Download my data as a secured PDF</h3>
           <p className="text-[15px] text-mute">Choose a password for the file. You&apos;ll need it to open the PDF. We don&apos;t keep it, so write it down: if you forget it, just download a new copy.</p>
-          <label className="field">PDF password (8+ characters)<input className="input" type="password" name="pdf_password" minLength={8} maxLength={64} autoComplete="new-password" required /></label>
-          <label className="field">Type the password again<input className="input" type="password" name="pdf_password_confirm" minLength={8} maxLength={64} autoComplete="new-password" required /></label>
-          <button className="btn justify-self-start">Download secured PDF</button>
+          <label className="field">PDF password (8+ characters)<PasswordInput name="pdf_password" minLength={8} maxLength={64} autoComplete="new-password" required /></label>
+          <label className="field">Type the password again<PasswordInput name="pdf_password_confirm" minLength={8} maxLength={64} autoComplete="new-password" required /></label>
+          <SubmitButton className="btn justify-self-start">Download secured PDF</SubmitButton>
         </form>
         <p className="text-sm text-mute mb-6">Need it for another app? <a className="text-blued underline" href="/account/export" download>Download a machine-readable copy (JSON)</a>. It isn&apos;t password protected, so store it safely.</p>
         <details className="border border-line rounded-xl p-4">
@@ -78,7 +80,7 @@ export default async function Account({ searchParams }: PageProps<"/account">) {
           <form action={deleteAccount} className="grid gap-3 mt-3 max-w-md">
             <p className="text-[15px]">This permanently deletes your account, progress and quiz history. It can&apos;t be undone.{access?.source === "stripe" && hasAccess ? " Cancel your paid plan under Manage billing first." : ""}</p>
             <label className="field">Type DELETE to confirm<input className="input" name="confirm" autoComplete="off" required /></label>
-            <button className="btn-danger justify-self-start">Delete my account</button>
+            <SubmitButton className="btn-danger justify-self-start" pendingText="Deleting">Delete my account</SubmitButton>
           </form>
         </details>
       </section>

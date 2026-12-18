@@ -15,8 +15,9 @@ export default async function Pricing({ searchParams }: PageProps<"/pricing">) {
   const paymentsOpen = PLANS.every((p) => !!process.env[p.env]) && !!process.env.STRIPE_SECRET_KEY;
   return (
     <div className="wrap py-10 sm:py-14">
-      <h1 className="text-4xl sm:text-5xl font-extrabold leading-none mb-3">Choose your plan</h1>
-      <p className="text-mute max-w-2xl mb-8">Every plan unlocks all three exam tracks, every question, mock exams and progress tracking. Cancel any time from your account.</p>
+      <p className="eyebrow">Enrolment</p>
+      <h1 className="text-4xl sm:text-5xl leading-tight mb-3">Enrolment options</h1>
+      <p className="text-mute max-w-2xl mb-8">Every option includes all three examination tracks, the full question bank, mock examinations and performance reports. You may cancel at any time from your account.</p>
       <Notice error={typeof sp.error === "string" ? sp.error : undefined} />
       {!user && <Notice message={`New here? Every new account gets ${TRIAL_DAYS} days of full access free. No card needed, and nothing is charged when the trial ends.`} />}
       {onTrial && access?.current_period_end && <Notice message={`You're on the free trial until ${formatUaeTime(access.current_period_end)}. Subscribing now ends the trial and starts your paid plan straight away.`} />}
@@ -25,8 +26,8 @@ export default async function Pricing({ searchParams }: PageProps<"/pricing">) {
       <div className="grid gap-4 sm:grid-cols-3">
         {PLANS.map((p, i) => (
           <div key={p.key} className={`panel flex flex-col gap-3 ${i === 1 ? "!border-blue border-2" : ""}`}>
-            <h2 className="text-xl font-extrabold">{p.name}</h2>
-            <p><span className="text-4xl font-extrabold text-blued">{p.price}</span> <span className="text-mute">{p.per}</span></p>
+            <h2 className="text-xl">{p.name}</h2>
+            <p><span className="serif text-4xl font-semibold text-blued">{p.price}</span> <span className="text-mute">{p.per}</span></p>
             <div className="mt-auto">
               {user ? (
                 <form action={startCheckout}>

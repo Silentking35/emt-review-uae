@@ -11,7 +11,7 @@ export default async function RequestAccess({ viewer, error, message }: { viewer
   return (
     <div className="wrap py-10">
       <div className="panel max-w-2xl">
-        <h1 className="text-3xl font-extrabold mb-2">Instructor workspace</h1>
+        <h1 className="text-3xl mb-2">Instructor workspace</h1>
         <p className="mb-4">Instructors write practice questions and upload explanatory videos for students. Access is by approval: a super admin checks every request.</p>
         <Notice error={error} message={message} />
         {status === "pending" ? (

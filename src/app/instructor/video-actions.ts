@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getViewer, requireRole } from "@/lib/auth";
 import { logAdmin } from "@/lib/audit";
+import { logActivity } from "@/lib/activity";
 import { TOPIC_KEYS } from "@/lib/constants";
 import { VIDEO_BUCKET, VIDEO_MAX_BYTES, embedUrl } from "@/lib/video";
 
@@ -17,6 +18,7 @@ export async function requestInstructorAccess(formData: FormData) {
   if (credentials.length < 10) redirect(`/instructor?error=${encodeURIComponent("Tell us a little more about your qualifications (10 characters or more).")}`);
   const { error } = await supabase.from("instructor_requests").upsert({ user_id: user.id, credentials });
   if (error) redirect(`/instructor?error=${encodeURIComponent(error.message)}`);
+  logActivity({ actorId: user.id, actorRole: "student", category: "content", action: "requested instructor access" });
   revalidatePath("/instructor");
   revalidatePath("/admin/instructors");
   redirect(`/instructor?message=${encodeURIComponent("Request sent. A super admin will review it.")}`);
@@ -69,10 +71,13 @@ export async function saveVideo(input: VideoInput): Promise<{ ok: true; message:
     if (old.storage_path && old.storage_path !== path) await supabase.storage.from(VIDEO_BUCKET).remove([old.storage_path]);
     if (isAdmin && old.author_id !== profile!.id) {
       await logAdmin(supabase, profile!.id, old.storage_path !== path ? "replace video" : "edit video", "video", input.id, title);
+    } else {
+      logActivity({ actorId: profile!.id, actorRole: profile!.role, category: "content", action: status === "pending" ? "submitted video for review" : status === "published" ? "published video" : "updated video", targetType: "video", targetId: input.id, detail: title });
     }
   } else {
-    const { error } = await supabase.from("videos").insert(row);
+    const { data: created, error } = await supabase.from("videos").insert(row).select("id").single();
     if (error) return { ok: false, error: error.message };
+    logActivity({ actorId: profile!.id, actorRole: profile!.role, category: "content", action: status === "pending" ? "added video for review" : status === "published" ? "published video" : "added video draft", targetType: "video", targetId: created?.id, detail: title });
   }
   refresh();
   return { ok: true, message: status === "published" ? "Published." : status === "pending" ? "Sent for review." : "Saved." };
@@ -88,6 +93,7 @@ export async function deleteVideo(formData: FormData) {
   if (error || !count) redirect(`${back}?error=${encodeURIComponent(error?.message ?? "You can't delete this video now. Published or locked videos need an admin.")}`);
   if (v.storage_path) await supabase.storage.from(VIDEO_BUCKET).remove([v.storage_path]);
   if (profile!.role === "admin" && v.author_id !== profile!.id) await logAdmin(supabase, profile!.id, "delete video", "video", id, v.title);
+  else logActivity({ actorId: profile!.id, actorRole: profile!.role, category: "content", action: "deleted video", targetType: "video", targetId: id, detail: v.title });
   refresh();
   redirect(`${back}?message=${encodeURIComponent("Video deleted.")}`);
 }

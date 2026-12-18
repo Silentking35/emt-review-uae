@@ -1,18 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import Link from "next/link";
 import { Suspense } from "react";
 import Nav, { NavShell } from "@/components/Nav";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"] });
+const body = Source_Sans_3({ variable: "--font-body", subsets: ["latin"] });
+const display = Source_Serif_4({ variable: "--font-display", subsets: ["latin"] });
 
-const description = "Practice questions, explanations and mock exams for the DOH, DCAS and MOH EMT exams in the UAE. Start with a 3-day free trial.";
+const description = "Structured preparation for the DOH, DCAS and MOH EMT licensing examinations in the UAE: a reviewed question bank with rationales, timed mock examinations and performance reports by domain.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  title: { default: "EMT Review UAE · DOH, DCAS and MOH exam practice", template: "%s · EMT Review UAE" },
+  title: { default: "EMT Review UAE · Preparation for the DOH, DCAS and MOH examinations", template: "%s · EMT Review UAE" },
   description,
   applicationName: "EMT Review UAE",
   keywords: ["EMT exam UAE", "DOH EMT exam", "DCAS exam", "MOH EMT exam", "paramedic exam Abu Dhabi", "EMT practice questions Dubai"],
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#0b3d91" }, { media: "(prefers-color-scheme: dark)", color: "#0d1a30" }],
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#0a2a5c" }, { media: "(prefers-color-scheme: dark)", color: "#0d1a30" }],
   width: "device-width",
   initialScale: 1,
 };
@@ -33,16 +34,27 @@ const themeScript = `(function(){try{var d=document.documentElement,s=localStora
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${archivo.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${body.variable} ${display.variable} h-full antialiased`} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body className="min-h-full flex flex-col font-sans text-base leading-relaxed">
         <Suspense fallback={<NavShell />}><Nav /></Suspense>
         <main className="flex-1"><Suspense fallback={<div className="wrap py-16 text-mute">Loading…</div>}>{children}</Suspense></main>
-        <footer className="chrome border-t border-line text-mute text-sm py-6">
-          <div className="wrap flex flex-wrap gap-x-5 gap-y-2 justify-between">
-            <span>Original practice questions. Not affiliated with DOH, DCAS or MOHAP.</span>
-            <span className="flex gap-4"><Link href="/terms">Terms</Link><Link href="/privacy">Privacy</Link><Link href="/refunds">Refunds</Link></span>
+        <footer className="chrome border-t border-line bg-card text-mute text-sm">
+          <div className="wrap py-8 grid gap-6 sm:grid-cols-[1.4fr_1fr_1fr]">
+            <div>
+              <p className="serif text-ink text-base font-semibold mb-1">EMT Review UAE</p>
+              <p>Preparation for the UAE emergency medical technician licensing examinations.</p>
+            </div>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink mb-2">Policies</p>
+              <ul className="grid gap-1"><li><Link href="/terms">Terms of use</Link></li><li><Link href="/privacy">Privacy policy</Link></li><li><Link href="/refunds">Refund policy</Link></li></ul>
+            </div>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink mb-2">Academic notice</p>
+              <p>All questions are original and for study only. They do not replace accredited training or your service&apos;s clinical protocols. Not affiliated with DOH, DCAS or MOHAP.</p>
+            </div>
           </div>
+          <div className="border-t border-line"><p className="wrap py-3 text-xs">© EMT Review UAE. All rights reserved.</p></div>
         </footer>
       </body>
     </html>

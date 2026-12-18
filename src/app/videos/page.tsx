@@ -13,7 +13,7 @@ export default async function Videos({ searchParams }: PageProps<"/videos">) {
   if (!hasAccess) {
     return (
       <div className="wrap py-14"><div className="panel max-w-xl">
-        <h1 className="text-3xl font-extrabold mb-3">Explanatory videos</h1>
+        <h1 className="text-3xl mb-3">Explanatory videos</h1>
         <p className="mb-5">Hi{profile?.full_name ? ` ${profile.full_name}` : ""}. Instructors explain the hardest topics and questions on video. Subscribe to watch.</p>
         <Link className="btn" href="/pricing">See plans</Link>
       </div></div>
@@ -31,7 +31,7 @@ export default async function Videos({ searchParams }: PageProps<"/videos">) {
 
   return (
     <div className="wrap py-8">
-      <h1 className="text-4xl font-extrabold mb-2">Explanatory videos</h1>
+      <h1 className="text-4xl mb-2">Explanatory videos</h1>
       <p className="text-mute mb-5">Short explanations from instructors, reviewed before they appear here.</p>
       <nav className="flex flex-wrap gap-2 mb-6">
         <Link href="/videos" className={`px-3 py-1.5 rounded-lg text-sm font-semibold ${!topic ? "bg-blue text-white" : "border border-line"}`}>All topics</Link>

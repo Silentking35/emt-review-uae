@@ -38,14 +38,14 @@ export default async function AdminVideos({ searchParams }: PageProps<"/admin/vi
 
   return (
     <div className="wrap py-8">
-      <h1 className="text-4xl font-extrabold mb-5">Videos</h1>
+      <h1 className="text-4xl mb-5">Videos</h1>
       <AdminSubnav active="videos" />
       <Notice error={typeof sp.error === "string" ? sp.error : undefined} message={typeof sp.message === "string" ? sp.message : undefined} />
       <p className="text-sm text-mute mb-4">Uploaded files use {fmtSize(used) || "0 KB"} of the 1 GB included in the Supabase Free plan. Each play of an uploaded video also counts toward the 5 GB a month of free download traffic; YouTube and Vimeo links cost nothing.</p>
 
       {editing && (
         <section className="panel mb-8">
-          <h2 className="text-2xl font-extrabold mb-3">Edit video</h2>
+          <h2 className="text-2xl mb-3">Edit video</h2>
           <VideoForm key={editing.id} video={editing} questions={questions ?? []} isAdmin userId={profile!.id} back="/admin/videos" />
           <Link href="/admin/videos" className="inline-block mt-4 text-blued underline">Close</Link>
         </section>

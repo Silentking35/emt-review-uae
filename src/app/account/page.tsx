@@ -2,6 +2,8 @@ import Link from "next/link";
 import Notice from "@/components/Notice";
 import { getViewer } from "@/lib/auth";
 import { formatUaeTime } from "@/lib/trial";
+import { ACTIVITY_RETENTION_MONTHS } from "@/lib/activity";
+import { uaeTime } from "@/lib/activity-query";
 import { openBillingPortal } from "../billing-actions";
 import { deleteAccount, updateName } from "./actions";
 
@@ -9,13 +11,16 @@ export const metadata = { title: "Account" };
 
 export default async function Account({ searchParams }: PageProps<"/account">) {
   const sp = await searchParams;
-  const { profile, access, hasAccess, onTrial } = await getViewer();
+  const { supabase, profile, access, hasAccess, onTrial } = await getViewer();
+  const { data: recent } = profile
+    ? await supabase.from("activity_log").select("id, created_at, action, detail").eq("actor_id", profile.id).order("created_at", { ascending: false }).limit(10)
+    : { data: [] };
   const end = access?.current_period_end ? new Date(access.current_period_end).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : null;
   return (
     <div className="wrap py-10 grid gap-6 lg:grid-cols-2">
       {typeof sp.error === "string" && <div className="lg:col-span-2"><Notice error={sp.error} /></div>}
       <section className="panel">
-        <h1 className="text-3xl font-extrabold mb-4">Your account</h1>
+        <h1 className="text-3xl mb-4">Your account</h1>
         <p className="text-mute mb-4">{profile?.email} · {profile?.role}</p>
         <form action={updateName} className="grid gap-3">
           <label className="field">Full name<input className="input" name="full_name" defaultValue={profile?.full_name} maxLength={120} /></label>
@@ -23,7 +28,7 @@ export default async function Account({ searchParams }: PageProps<"/account">) {
         </form>
       </section>
       <section className="panel">
-        <h2 className="text-2xl font-extrabold mb-3">Subscription</h2>
+        <h2 className="text-2xl mb-3">Subscription</h2>
         {onTrial && access?.current_period_end ? (
           <>
             <p className="mb-1"><b className="text-ok">Free trial</b></p>
@@ -43,11 +48,25 @@ export default async function Account({ searchParams }: PageProps<"/account">) {
           <form action={openBillingPortal}><button className="btn">Manage billing</button></form>
         )}
       </section>
+      <section className="panel lg:col-span-2">
+        <h2 className="text-2xl mb-2">Recent activity</h2>
+        <p className="text-mute mb-4">The latest sign-ins and actions on your account. If you don&apos;t recognise one, change your password and contact us. Records are kept for {ACTIVITY_RETENTION_MONTHS} months; your full history is in the data download below.</p>
+        {!recent?.length ? <p className="text-mute">Nothing recorded yet.</p> : (
+          <ul className="divide-y divide-line border-y border-line text-[15px]">
+            {recent.map((r) => (
+              <li key={r.id} className="py-2 grid sm:grid-cols-[13rem_1fr] gap-x-4">
+                <span className="text-mute tabular-nums text-sm">{uaeTime(r.created_at)}</span>
+                <span><span className="font-semibold first-letter:uppercase inline-block">{r.action}</span>{r.detail ? <span className="text-mute"> · {r.detail}</span> : null}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
       <section id="your-data" className="panel lg:col-span-2">
-        <h2 className="text-2xl font-extrabold mb-2">Your data</h2>
+        <h2 className="text-2xl mb-2">Your data</h2>
         <p className="text-mute mb-4">Under the UAE data protection law you can get a copy of your data or delete your account. See our <Link className="text-blued underline" href="/privacy">privacy policy</Link>.</p>
         <form action="/account/export/pdf" method="post" className="grid gap-3 max-w-md mb-3">
-          <h3 className="font-extrabold">Download my data as a secured PDF</h3>
+          <h3 className="">Download my data as a secured PDF</h3>
           <p className="text-[15px] text-mute">Choose a password for the file. You&apos;ll need it to open the PDF. We don&apos;t keep it, so write it down: if you forget it, just download a new copy.</p>
           <label className="field">PDF password (8+ characters)<input className="input" type="password" name="pdf_password" minLength={8} maxLength={64} autoComplete="new-password" required /></label>
           <label className="field">Type the password again<input className="input" type="password" name="pdf_password_confirm" minLength={8} maxLength={64} autoComplete="new-password" required /></label>

@@ -11,7 +11,7 @@ export default function AdminSubnav({ active }: { active?: "instructors" | "vide
       <Link href="/admin" className="px-4 py-2 rounded-lg font-semibold border border-line">Users, questions</Link>
       {item("instructors", "Instructors")}
       {item("videos", "Videos")}
-      {item("log", "Override log")}
+      {item("log", "Activity log")}
     </nav>
   );
 }
@@ -22,7 +22,7 @@ export function AdminExtraTabs() {
     <>
       <Link href="/admin/instructors" className="px-4 py-2 rounded-lg font-semibold border border-line">Instructors</Link>
       <Link href="/admin/videos" className="px-4 py-2 rounded-lg font-semibold border border-line">Videos</Link>
-      <Link href="/admin/log" className="px-4 py-2 rounded-lg font-semibold border border-line">Override log</Link>
+      <Link href="/admin/log" className="px-4 py-2 rounded-lg font-semibold border border-line">Activity log</Link>
     </>
   );
 }

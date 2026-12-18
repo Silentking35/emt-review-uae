@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getViewer } from "@/lib/auth";
 import { buildDataPdf } from "@/lib/data-pdf";
 import { getMyData } from "@/lib/my-data";
+import { logActivity } from "@/lib/activity";
 
 const back = (req: NextRequest, error: string) =>
   NextResponse.redirect(new URL(`/account?error=${encodeURIComponent(error)}#your-data`, req.url), 303);
@@ -18,6 +19,7 @@ export async function POST(req: NextRequest) {
   if (password !== confirm) return back(req, "The two PDF passwords don't match.");
 
   const pdf = await buildDataPdf(await getMyData(supabase, user), password);
+  logActivity({ actorId: user.id, category: "account", action: "downloaded personal data", detail: "Password-protected PDF" });
   return new Response(new Uint8Array(pdf), {
     headers: {
       "Content-Type": "application/pdf",

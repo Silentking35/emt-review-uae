@@ -2,6 +2,7 @@ import type Stripe from "stripe";
 import { NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { logActivity } from "@/lib/activity";
 
 async function syncSubscription(sub: Stripe.Subscription) {
   const admin = createAdminClient();
@@ -12,6 +13,7 @@ async function syncSubscription(sub: Stripe.Subscription) {
     userId = data?.user_id;
   }
   if (!userId) return;
+  const { data: before } = await admin.from("subscriptions").select("status, plan, cancel_at_period_end").eq("user_id", userId).maybeSingle();
   const periodEnd = Math.max(...sub.items.data.map((i) => i.current_period_end ?? 0));
   await admin.from("subscriptions").upsert({
     user_id: userId,
@@ -24,6 +26,10 @@ async function syncSubscription(sub: Stripe.Subscription) {
     cancel_at_period_end: sub.cancel_at_period_end,
     updated_at: new Date().toISOString(),
   });
+  if (before?.status !== sub.status || before?.plan !== (sub.metadata?.plan ?? null) || before?.cancel_at_period_end !== sub.cancel_at_period_end) {
+    logActivity({ actorId: null, actorRole: "system", category: "billing", action: "subscription updated by Stripe", targetType: "user", targetId: userId,
+      detail: `${sub.id} · status ${before?.status ?? "none"} → ${sub.status}${sub.metadata?.plan ? ` · plan ${sub.metadata.plan}` : ""}${sub.cancel_at_period_end ? " · cancels at period end" : ""}` });
+  }
 }
 
 export async function POST(req: Request) {

@@ -10,7 +10,7 @@ export async function Locked() {
   return (
     <div className="wrap py-14">
       <div className="panel max-w-xl">
-        <h1 className="text-3xl font-extrabold mb-3">{trialOver ? "Your free trial has ended" : "Unlock the question bank"}</h1>
+        <h1 className="text-3xl mb-3">{trialOver ? "Your free trial has ended" : "Unlock the question bank"}</h1>
         <p className="mb-5">Hi{profile?.full_name ? ` ${profile.full_name}` : ""}. {trialOver ? `Thanks for trying us for ${TRIAL_DAYS} days. Your progress is saved. ` : ""}Subscribe to get every DOH, DCAS and MOH practice question, mock exams and progress tracking.</p>
         <Link className="btn" href="/pricing">See plans</Link>
       </div>

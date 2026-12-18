@@ -87,7 +87,7 @@ export default function Quiz({ exam, kind, questions, videos = {}, initialTopic 
   if (!run) {
     return kind === "mock" ? (
       <div className="panel max-w-2xl">
-        <h1 className="text-2xl sm:text-3xl font-extrabold mb-1">{exam} mock exam</h1>
+        <h1 className="text-2xl sm:text-3xl mb-1">{exam} mock exam</h1>
         <p className="text-mute mb-4">Questions are mixed across topics like the real exam. Answers are shown at the end.</p>
         <fieldset className="mb-5">
           <legend className="font-semibold mb-2">Length</legend>
@@ -109,7 +109,7 @@ export default function Quiz({ exam, kind, questions, videos = {}, initialTopic 
       </div>
     ) : (
       <div className="panel max-w-2xl">
-        <h1 className="text-2xl sm:text-3xl font-extrabold mb-1">{exam} practice</h1>
+        <h1 className="text-2xl sm:text-3xl mb-1">{exam} practice</h1>
         <p className="text-mute mb-4">The answer and the reasoning show after each question.</p>
         <fieldset className="mb-5">
           <legend className="font-semibold mb-2">Topic</legend>
@@ -216,7 +216,7 @@ function Result({ run, QM, exam, onNew, onRetry }: { run: Run; QM: Record<string
       </div>
       {show.length ? (
         <>
-          <h3 className="text-xl font-extrabold mt-6 mb-3">{run.mode === "exam" ? "Review all answers" : "Review what you missed"}</h3>
+          <h3 className="text-xl mt-6 mb-3">{run.mode === "exam" ? "Review all answers" : "Review what you missed"}</h3>
           <ul className="grid gap-2.5">{show.map((r) => (
             <li key={r.q.id} className={`bg-bg border border-line rounded-xl px-4 py-3 border-l-4 ${r.p === r.q.answer ? "border-ok" : "border-bad"}`}>
               <b>{r.q.question}</b>

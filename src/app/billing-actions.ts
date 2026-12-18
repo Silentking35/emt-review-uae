@@ -4,6 +4,7 @@ import { getViewer } from "@/lib/auth";
 import { PLANS } from "@/lib/constants";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { siteUrl, stripe } from "@/lib/stripe";
+import { logActivity } from "@/lib/activity";
 
 export async function startCheckout(formData: FormData) {
   const { user, profile } = await getViewer();
@@ -35,6 +36,7 @@ export async function startCheckout(formData: FormData) {
     cancel_url: `${siteUrl()}/pricing`,
     allow_promotion_codes: true,
   });
+  logActivity({ actorId: user.id, category: "billing", action: "started checkout", targetType: "plan", targetId: plan.key });
   redirect(session.url!);
 }
 
@@ -45,5 +47,6 @@ export async function openBillingPortal() {
   const { data: sub } = await admin.from("subscriptions").select("stripe_customer_id").eq("user_id", user.id).maybeSingle();
   if (!sub?.stripe_customer_id) redirect("/pricing");
   const portal = await stripe().billingPortal.sessions.create({ customer: sub.stripe_customer_id, return_url: `${siteUrl()}/account` });
+  logActivity({ actorId: user.id, category: "billing", action: "opened billing portal" });
   redirect(portal.url);
 }

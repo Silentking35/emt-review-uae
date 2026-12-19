@@ -2,6 +2,9 @@ import AdminSubnav from "@/components/AdminSubnav";
 import { requireRole } from "@/lib/auth";
 import { decideInstructorRequest, revokeInstructor } from "../override-actions";
 import SubmitButton from "@/components/SubmitButton";
+import Link from "next/link";
+import { createAdminClient } from "@/lib/supabase/admin";
+import AddInstructor, { ResendInvite } from "./AddInstructor";
 
 export const metadata = { title: "Instructors" };
 
@@ -20,6 +23,10 @@ export default async function AdminInstructors() {
   const who = Object.fromEntries((people ?? []).concat(staff ?? []).map((p) => [p.id, p]));
   const pending = (reqs ?? []).filter((r) => r.status === "pending");
   const past = (reqs ?? []).filter((r) => r.status !== "pending").slice(0, 30);
+  // Who has not signed in yet (invited, link not used). Auth data needs the service key; admin-only page.
+  const admin = createAdminClient();
+  const authInfo = await Promise.all((staff ?? []).filter((p) => p.role === "instructor").map((p) => admin.auth.admin.getUserById(p.id).then((r) => [p.id, r.data.user?.last_sign_in_at ?? null] as const)));
+  const notJoined = new Set(authInfo.filter(([, at]) => !at).map(([id]) => id));
   const vids: Record<string, number> = {};
   (counts ?? []).forEach((v) => { if (v.author_id) vids[v.author_id] = (vids[v.author_id] ?? 0) + 1; });
 
@@ -27,6 +34,8 @@ export default async function AdminInstructors() {
     <div className="wrap py-8">
       <h1 className="text-4xl mb-5">Instructors</h1>
       <AdminSubnav active="instructors" />
+
+      <AddInstructor />
 
       <h2 className="text-2xl mb-3">Access requests ({pending.length})</h2>
       {!pending.length ? <p className="text-mute mb-8">No one is waiting.</p> : (
@@ -48,7 +57,10 @@ export default async function AdminInstructors() {
       <div className="grid gap-2 mb-8">{(staff ?? []).map((p) => (
         <div key={p.id} className="border border-line rounded-xl p-3 flex flex-wrap gap-3 justify-between items-center">
           <div><b>{p.full_name || "No name"}</b> <span className="text-sm text-mute break-all">{p.email}</span>
-            <div className="text-sm text-mute">{p.role === "admin" ? "Super admin" : "Instructor"} · {vids[p.id] ?? 0} videos</div></div>
+            <div className="text-sm text-mute">{p.role === "admin" ? "Super admin" : "Instructor"} · {vids[p.id] ?? 0} videos
+              {notJoined.has(p.id) && <span className="ml-2 rounded px-2 bg-warnbg text-warn">Invited, not joined yet</span>}</div>
+            {p.role === "instructor" && <Link href={`/admin/instructors/${p.id}`} className="text-sm text-blued underline">Open workspace</Link>}</div>
+          {p.role === "instructor" && notJoined.has(p.id) && <ResendInvite id={p.id} />}
           {p.role === "instructor" && p.id !== profile!.id && (
             <form action={revokeInstructor} className="flex gap-2 items-center">
               <input type="hidden" name="id" value={p.id} />

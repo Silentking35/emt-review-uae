@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
+import { BRAND, BRAND_FULL } from "@/lib/brand";
 
-export const alt = "EMT Review UAE: practice for the DOH, DCAS and MOH EMT exams";
+export const alt = `${BRAND}, ${BRAND_FULL}: practice for the DOH, DCAS and MOH EMT exams`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -9,7 +10,10 @@ export default function OpengraphImage() {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#0b3d91", color: "white", padding: 72, fontFamily: "sans-serif" }}>
-        <div style={{ fontSize: 40, fontWeight: 800 }}>EMT Review UAE</div>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div style={{ fontSize: 44, fontWeight: 800 }}>{BRAND}</div>
+          <div style={{ fontSize: 28, opacity: 0.9, marginTop: 6 }}>{BRAND_FULL}</div>
+        </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.05 }}>Pass your UAE EMT exam</div>
           <div style={{ fontSize: 36, marginTop: 20, opacity: 0.92 }}>Practice questions and mock exams for DOH, DCAS and MOH</div>

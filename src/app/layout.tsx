@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import Nav, { NavShell } from "@/components/Nav";
 import { siteUrl } from "@/lib/site";
+import { BRAND, BRAND_FULL, BRAND_LONG } from "@/lib/brand";
 import "./globals.css";
 
 const body = Source_Sans_3({ variable: "--font-body", subsets: ["latin"] });
@@ -13,13 +14,13 @@ const description = "Structured preparation for the DOH, DCAS and MOH EMT licens
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  title: { default: "EMT Review UAE · Preparation for the DOH, DCAS and MOH examinations", template: "%s · EMT Review UAE" },
+  title: { default: `${BRAND} · ${BRAND_FULL} · Preparation for the DOH, DCAS and MOH examinations`, template: `%s · ${BRAND}` },
   description,
-  applicationName: "EMT Review UAE",
+  applicationName: BRAND,
   keywords: ["EMT exam UAE", "DOH EMT exam", "DCAS exam", "MOH EMT exam", "paramedic exam Abu Dhabi", "EMT practice questions Dubai"],
-  openGraph: { type: "website", siteName: "EMT Review UAE", title: "EMT Review UAE", description, locale: "en_AE" },
-  twitter: { card: "summary_large_image", title: "EMT Review UAE", description },
-  appleWebApp: { capable: true, title: "EMT Review", statusBarStyle: "default" },
+  openGraph: { type: "website", siteName: BRAND_LONG, title: BRAND_LONG, description, locale: "en_AE" },
+  twitter: { card: "summary_large_image", title: BRAND_LONG, description },
+  appleWebApp: { capable: true, title: BRAND, statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
@@ -42,7 +43,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="chrome border-t border-line bg-card text-mute text-sm">
           <div className="wrap py-8 grid gap-6 sm:grid-cols-[1.4fr_1fr_1fr]">
             <div>
-              <p className="serif text-ink text-base font-semibold mb-1">EMT Review UAE</p>
+              <p className="serif text-ink text-base font-semibold mb-1">{BRAND}</p>
+              <p className="text-ink mb-1">{BRAND_FULL}</p>
               <p>Preparation for the UAE emergency medical technician licensing examinations.</p>
             </div>
             <div>
@@ -54,7 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <p>All questions are original and for study only. They do not replace accredited training or your service&apos;s clinical protocols. Not affiliated with DOH, DCAS or MOHAP.</p>
             </div>
           </div>
-          <div className="border-t border-line"><p className="wrap py-3 text-xs">© EMT Review UAE. All rights reserved.</p></div>
+          <div className="border-t border-line"><p className="wrap py-3 text-xs">© {BRAND}: {BRAND_FULL}. All rights reserved.</p></div>
         </footer>
       </body>
     </html>

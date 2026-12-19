@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
+import { BRAND, BRAND_LONG } from "@/lib/brand";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "EMT Review UAE",
-    short_name: "EMT Review",
+    name: BRAND_LONG,
+    short_name: BRAND,
     description: "Practice questions and mock exams for the DOH, DCAS and MOH EMT exams.",
     start_url: "/study",
     display: "standalone",

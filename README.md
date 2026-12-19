@@ -1,4 +1,4 @@
-# EMT Review UAE
+# IESDM: Institute of Emergency Services Professionals
 
 Exam preparation platform for the UAE EMT exams (DOH, DCAS, MOH): student accounts, paid subscriptions, a super admin dashboard and an instructor workspace. Works in any phone browser and can be added to the home screen on Android and iPhone.
 

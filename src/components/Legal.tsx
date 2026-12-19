@@ -1,4 +1,6 @@
-export const COMPANY = process.env.NEXT_PUBLIC_COMPANY_NAME || "EMT Review UAE";
+import { BRAND_LONG } from "@/lib/brand";
+
+export const COMPANY = process.env.NEXT_PUBLIC_COMPANY_NAME || BRAND_LONG;
 export const CONTACT = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "support@example.com";
 export const UPDATED = "18 December 2026";
 

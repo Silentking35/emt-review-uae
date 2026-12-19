@@ -2,14 +2,15 @@ import Link from "next/link";
 import { getViewer } from "@/lib/auth";
 import NavLinks from "./NavLinks";
 import ThemeToggle from "./ThemeToggle";
+import { BRAND, BRAND_FULL } from "@/lib/brand";
 
 // Monogram in a fine gold frame, set in the heading serif, with a small-capitals descriptor.
 const Brand = () => (
   <Link href="/" className="flex items-center gap-2 sm:gap-2.5 leading-none">
-    <span aria-hidden className="grid place-items-center size-9 rounded-sm border border-[#e2b740]/70 serif text-[19px] font-semibold text-white">E</span>
+    <span aria-hidden className="grid place-items-center size-9 rounded-sm border border-[#e2b740]/70 serif text-[19px] font-semibold text-white">I</span>
     <span className="grid gap-1">
-      <span className="serif text-base min-[400px]:text-lg sm:text-xl font-semibold tracking-tight whitespace-nowrap">EMT Review UAE</span>
-      <span className="hidden sm:block text-[10.5px] uppercase tracking-[0.18em] text-white/70">Licensing examination preparation</span>
+      <span className="serif text-base min-[400px]:text-lg sm:text-xl font-semibold tracking-tight whitespace-nowrap">{BRAND}</span>
+      <span className="hidden sm:block text-[10.5px] uppercase tracking-[0.18em] text-white/70">{BRAND_FULL}</span>
     </span>
   </Link>
 );

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /*
-  Academic style (PR 11): a serif for headings (Source Serif 4) over a clear humanist sans for reading
-  (Source Sans 3), squarer corners, calmer weights and a deep academic navy header with a fine gold rule.
+  Style: modern sans fonts, Plus Jakarta Sans for headings over Inter for reading
+  (changed from the academic serif in Dec 2026), squarer corners, calmer weights and a deep academic navy header with a fine gold rule.
   Yellow is used as a muted gold.
 
   Colour system. Brand colours are blue, red, yellow and white, used with restraint:
@@ -94,7 +94,7 @@
   --color-yel: var(--yel);
   --color-gold: var(--gold);
   --font-sans: var(--font-body), system-ui, sans-serif;
-  --font-serif: var(--font-display), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-display), system-ui, sans-serif; /* name kept from the serif era; now the heading sans */
   --font-weight-extrabold: 650;
   --font-weight-black: 700;
   --radius-lg: 0.375rem;
@@ -110,7 +110,8 @@ input, select, textarea { font-size: 16px; }
 .on-blue { --focus: #ffd23f; }
 a { text-underline-offset: 3px; }
 h1, h2, h3 { font-family: var(--font-serif); letter-spacing: -0.012em; text-wrap: balance; }
-h1 { font-weight: 600; }
+h1 { font-weight: 700; }
+h2, h3 { font-weight: 650; }
 p { text-wrap: pretty; }
 
 /* Theme switch icon: show the moon in light mode, the sun in dark mode. */

@@ -28,7 +28,7 @@ export default function Home() {
     <>
       {/* The IESDM banner: name, tagline and seal are part of the picture, so the alt text repeats them. */}
       <section className="bg-[#03224a]">
-        <Image src={banner} alt={`${BRAND}: ${BRAND_FULL}. ${TAGLINE}`} priority sizes="(min-width: 768px) 750px, 100vw" placeholder="blur" className="block mx-auto w-full h-auto md:w-auto md:max-h-[420px] md:[mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]" />
+        <Image src={banner} alt={`${BRAND}: ${BRAND_FULL}. ${TAGLINE}`} priority sizes="100vw" placeholder="blur" className="block w-full h-auto" />
       </section>
       <section className="bg-head text-white on-blue">
         <div className="wrap py-14 sm:py-20 grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-center">

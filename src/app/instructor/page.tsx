@@ -37,6 +37,17 @@ export default async function Instructor({ searchParams }: PageProps<"/instructo
 
   return (
     <div className="wrap py-8 grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-start">
+      {!mine?.length && (
+        <section className="panel lg:col-span-2 border-l-4 border-l-blue">
+          <h2 className="text-2xl mb-2">Your instructor workspace</h2>
+          <p className="text-mute mb-3">Everything you write lives here. {profile!.role === "admin" ? "As super admin you can publish directly." : "A super admin reviews each item before students see it, and any notes come back to you here."}</p>
+          <ol className="grid gap-2 sm:grid-cols-3 text-[15px]">
+            <li className="border border-line rounded-xl p-3"><b>1. Write a question</b><br />Use the form below. Pick the exams it fits (DOH, DCAS, MOH) and add a clear explanation.</li>
+            <li className="border border-line rounded-xl p-3"><b>2. Or upload many</b><br /><Link href="/instructor/upload" className="text-blued underline">Bulk upload</Link> takes an Excel or CSV file from our template.</li>
+            <li className="border border-line rounded-xl p-3"><b>3. Add videos</b><br /><Link href="/instructor/videos" className="text-blued underline">Videos</Link> explain a topic or walk through one question.</li>
+          </ol>
+        </section>
+      )}
       <section className="panel">
         <h1 className="text-3xl mb-1">{suggest ? "Suggest an edit" : edit ? "Edit question" : "Write a question"}</h1>
         <p className="text-mute mb-4">{profile!.role === "admin" ? "As admin you can publish directly." : "An admin reviews every question before students see it."}</p>

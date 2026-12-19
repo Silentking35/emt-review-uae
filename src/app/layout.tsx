@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import Nav, { NavShell } from "@/components/Nav";
 import { siteUrl } from "@/lib/site";
 import { BRAND, BRAND_FULL, BRAND_LONG, TAGLINE } from "@/lib/brand";
+import InviteHashRedirect from "@/components/InviteHashRedirect";
 import "./globals.css";
 
 // Modern sans fonts: Plus Jakarta Sans for headings and the brand, Inter for reading text.
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${body.variable} ${display.variable} h-full antialiased`} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body className="min-h-full flex flex-col font-sans text-base leading-relaxed">
+        <InviteHashRedirect />
         <Suspense fallback={<NavShell />}><Nav /></Suspense>
         <main className="flex-1"><Suspense fallback={<div className="wrap py-16 text-mute">Loading…</div>}>{children}</Suspense></main>
         <footer className="chrome border-t border-line bg-card text-mute text-sm">

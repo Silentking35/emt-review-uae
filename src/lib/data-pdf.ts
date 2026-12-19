@@ -8,6 +8,7 @@ import { TOPICS } from "@/lib/constants";
 import type { MyData } from "@/lib/my-data";
 
 const FONT_DIR = path.join(process.cwd(), "src/assets/fonts");
+const LOGO = readFileSync(path.join(process.cwd(), "src/assets/logo.png"));
 const fonts = {
   regular: readFileSync(path.join(FONT_DIR, "NotoSans-Regular.ttf")),
   bold: readFileSync(path.join(FONT_DIR, "NotoSans-Bold.ttf")),
@@ -76,8 +77,9 @@ export function buildDataPdf(data: MyData, password: string): Promise<Buffer> {
   // Header band
   doc.rect(0, 0, doc.page.width, 84).fill(BLUE);
   doc.rect(0, 84, doc.page.width, 6).fill("#ffd23f");
-  text(COMPANY, { x: 50, y: 24, bold: true, size: 18, color: "#ffffff" });
-  text("Your personal data report", { x: 50, y: 50, size: 11, color: "#ffffff" });
+  doc.image(LOGO, 50, 12, { width: 60, height: 60 });
+  text(COMPANY, { x: 124, y: 14, bold: true, size: 14, color: "#ffffff", width: W - 74 });
+  text("Your personal data report", { x: 124, y: 60, size: 11, color: "#ffffff" });
   doc.x = 50;
   doc.y = 110;
   text(`Prepared on ${when(data.exported_at, true)} at your request, under the UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021). This file is protected with the password you chose. Keep it safe: it contains personal information.`, { color: MUTE, size: 10 });

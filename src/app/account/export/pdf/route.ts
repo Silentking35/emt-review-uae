@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
   return new Response(new Uint8Array(pdf), {
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="emt-review-my-data-${new Date().toISOString().slice(0, 10)}.pdf"`,
+      "Content-Disposition": `attachment; filename="iesdm-my-data-${new Date().toISOString().slice(0, 10)}.pdf"`,
       "Cache-Control": "no-store",
     },
   });

@@ -1,4 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
+import { BRAND, BRAND_FULL, TAGLINE } from "@/lib/brand";
+import banner from "../../public/banner.jpg";
 import { EXAMS, EXAM_KEYS, TOPICS, TOPIC_KEYS, TRIAL_DAYS, type TopicKey } from "@/lib/constants";
 
 export const metadata = { alternates: { canonical: "/" } };
@@ -23,6 +26,10 @@ const METHOD = [
 export default function Home() {
   return (
     <>
+      {/* The IESDM banner: name, tagline and seal are part of the picture, so the alt text repeats them. */}
+      <section className="bg-[#03224a]">
+        <Image src={banner} alt={`${BRAND}: ${BRAND_FULL}. ${TAGLINE}`} priority sizes="(min-width: 768px) 750px, 100vw" placeholder="blur" className="block mx-auto w-full h-auto md:w-auto md:max-h-[420px] md:[mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]" />
+      </section>
       <section className="bg-head text-white on-blue">
         <div className="wrap py-14 sm:py-20 grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-center">
           <div>

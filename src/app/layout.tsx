@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import Nav, { NavShell } from "@/components/Nav";
 import { siteUrl } from "@/lib/site";
-import { BRAND, BRAND_FULL, BRAND_LONG } from "@/lib/brand";
+import { BRAND, BRAND_FULL, BRAND_LONG, TAGLINE } from "@/lib/brand";
 import "./globals.css";
 
 const body = Source_Sans_3({ variable: "--font-body", subsets: ["latin"] });
@@ -43,8 +43,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="chrome border-t border-line bg-card text-mute text-sm">
           <div className="wrap py-8 grid gap-6 sm:grid-cols-[1.4fr_1fr_1fr]">
             <div>
+              {/* eslint-disable-next-line @next/next/no-img-element -- small fixed-size logo */}
+              <img src="/logo-160.png" alt={`${BRAND} logo`} width={56} height={56} className="size-14 mb-2" loading="lazy" />
               <p className="serif text-ink text-base font-semibold mb-1">{BRAND}</p>
               <p className="text-ink mb-1">{BRAND_FULL}</p>
+              <p className="italic text-ink/80 mb-2">{TAGLINE}</p>
               <p>Preparation for the UAE emergency medical technician licensing examinations.</p>
             </div>
             <div>

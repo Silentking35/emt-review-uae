@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import Link from "next/link";
 import { Suspense } from "react";
 import Nav, { NavShell } from "@/components/Nav";
@@ -7,8 +7,9 @@ import { siteUrl } from "@/lib/site";
 import { BRAND, BRAND_FULL, BRAND_LONG, TAGLINE } from "@/lib/brand";
 import "./globals.css";
 
-const body = Source_Sans_3({ variable: "--font-body", subsets: ["latin"] });
-const display = Source_Serif_4({ variable: "--font-display", subsets: ["latin"] });
+// Modern sans fonts: Plus Jakarta Sans for headings and the brand, Inter for reading text.
+const body = Inter({ variable: "--font-body", subsets: ["latin"] });
+const display = Plus_Jakarta_Sans({ variable: "--font-display", subsets: ["latin"] });
 
 const description = "Structured preparation for the DOH, DCAS and MOH EMT licensing examinations in the UAE: a reviewed question bank with rationales, timed mock examinations and performance reports by domain.";
 

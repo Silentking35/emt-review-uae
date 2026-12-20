@@ -2,7 +2,7 @@ import { BRAND_LONG } from "@/lib/brand";
 
 export const COMPANY = process.env.NEXT_PUBLIC_COMPANY_NAME || BRAND_LONG;
 export const CONTACT = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "support@example.com";
-export const UPDATED = "18 December 2026";
+export const UPDATED = "20 December 2026";
 
 // UAE consumer protection rules expect key terms in Arabic. `arabic` renders an Arabic summary, right to left.
 export default function Legal({ title, sections, arabic }: { title: string; sections: [string, React.ReactNode][]; arabic?: { title: string; points: string[] } }) {

@@ -6,6 +6,7 @@ import Nav, { NavShell } from "@/components/Nav";
 import { siteUrl } from "@/lib/site";
 import { BRAND, BRAND_FULL, BRAND_LONG, TAGLINE } from "@/lib/brand";
 import InviteHashRedirect from "@/components/InviteHashRedirect";
+import SiteAnalytics from "@/components/SiteAnalytics";
 import "./globals.css";
 
 // Modern sans fonts: Plus Jakarta Sans for headings and the brand, Inter for reading text.
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
           <div className="border-t border-line"><p className="wrap py-3 text-xs">© {BRAND}: {BRAND_FULL}. All rights reserved.</p></div>
         </footer>
+        <SiteAnalytics />
       </body>
     </html>
   );
